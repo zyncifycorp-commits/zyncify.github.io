@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why parents scroll past your school, and what it&#x27;s costing your admissions | Zyncify Journal</title>
+<meta name="claude:search" content="Zyncify Journal article: Why parents scroll past your school, and what it&#x27;s costing your admissions. A readable article on common marketing problems, with light and dark modes.">
+<meta name="description" content="Admission season starts months before the first form is filled. By the time parents call, most have already made a shortlist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap">
+<style>
+:root { --cy: #01abfb; --bl: #2e30e8; --pu: #8329ea; --pk: #ff4eb4; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; font: 17px/1.7 "Poppins", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; text-decoration: none; }
+.switch { --bg: #f3f3f7; --fg: #0d1033; --soft: rgb(13 16 51 / 0.64); --line: rgb(13 16 51 / 0.12); --card: #fff; background: var(--bg); color: var(--fg); min-height: 100vh; }
+.switch[data-mode="dark"] { --bg: #07081a; --fg: #fff; --soft: rgb(255 255 255 / 0.66); --line: rgb(255 255 255 / 0.12); --card: rgb(255 255 255 / 0.04); }
+.micro { font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+.nav { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px clamp(18px, 4vw, 48px); background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.nav img { height: 30px; width: auto; display: block; }
+.nav img.dk { display: none; } .switch[data-mode="dark"] .nav img.dk { display: block; } .switch[data-mode="dark"] .nav img.lt { display: none; }
+.nav__end { display: flex; align-items: center; gap: 18px; }
+.nav__cta { white-space: nowrap; font-size: 14px; font-weight: 500; padding-bottom: 3px; border-bottom: 1.5px solid currentColor; }
+.mode { position: relative; display: inline-flex; align-items: center; justify-content: space-between; width: 64px; height: 34px; padding: 0 8px; border-radius: 999px; border: 1.5px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+.mode svg { position: relative; z-index: 1; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.mode__moon { fill: currentColor; stroke: none; }
+.mode__knob { position: absolute; top: 3px; left: 3px; width: 25px; height: 25px; border-radius: 50%; background: linear-gradient(135deg, var(--cy), var(--bl) 45%, var(--pu) 75%, var(--pk)); transition: transform 0.35s cubic-bezier(.2,.8,.2,1); }
+.mode[aria-pressed="true"] .mode__knob { transform: translateX(29px); }
+.mode__sun { color: #fff; } .mode[aria-pressed="true"] .mode__sun { color: inherit; } .mode[aria-pressed="true"] .mode__moon { color: #fff; }
+:focus-visible { outline: 3px solid var(--bl); outline-offset: 3px; }
+.head { padding: clamp(48px, 8vw, 110px) clamp(18px, 4vw, 48px) clamp(32px, 5vw, 56px); max-width: 1100px; }
+.head .micro { color: var(--soft); }
+.head h1 { margin: 18px 0 0; font-weight: 500; font-size: clamp(36px, 5.6vw, 76px); line-height: 1; letter-spacing: -0.05em; text-wrap: balance; }
+.head p { margin: 24px 0 0; max-width: 46ch; font-size: clamp(18px, 1.8vw, 21px); line-height: 1.55; color: var(--soft); }
+.rule { height: 2px; margin: 0 clamp(18px, 4vw, 48px); background: linear-gradient(90deg, var(--cy), var(--bl), var(--pu), var(--pk)); }
+.body { width: min(700px, 100% - 36px); margin: 0 auto; padding: clamp(40px, 6vw, 72px) 0 40px; }
+.body > p { margin: 0 0 20px; }
+.body h2 { margin: 52px 0 18px; font-weight: 500; font-size: clamp(26px, 3vw, 36px); line-height: 1.1; letter-spacing: -0.035em; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.list li { display: grid; grid-template-columns: 30px 1fr; gap: 14px; align-items: start; padding: 16px 18px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); line-height: 1.55; }
+.list i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-style: normal; }
+.list--pain i { border: 1.5px solid var(--line); color: var(--soft); }
+.list--win i { color: #fff; background: linear-gradient(135deg, var(--cy), var(--bl) 45%, var(--pu) 75%, var(--pk)); }
+.list svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.cta { margin: 56px 0 0; padding: clamp(26px, 4vw, 40px); border-radius: 26px; background: #07081a; color: #fff; position: relative; overflow: hidden; }
+.switch[data-mode="dark"] .cta { background: linear-gradient(135deg, #2e30e8, #8329ea 60%, #ff4eb4); }
+.cta::before { content: ""; position: absolute; width: 360px; height: 360px; right: -120px; top: -160px; border-radius: 50%; background: radial-gradient(circle, rgb(131 41 234 / 0.6), transparent 70%); }
+.cta > * { position: relative; }
+.cta h2 { margin: 0; font-weight: 500; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.05; letter-spacing: -0.04em; }
+.cta p { margin: 12px 0 24px; color: rgb(255 255 255 / 0.78); max-width: 40ch; }
+.cta a { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; background: #fff; color: #0d1033; font-weight: 500; font-size: 16px; }
+.more { width: min(1100px, 100% - 36px); margin: 0 auto; padding: 40px 0 90px; }
+.more .micro { color: var(--soft); }
+.rows { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.rows a { display: grid; grid-template-columns: 1fr 46px; gap: 6px 24px; align-items: center; padding: clamp(20px, 2.6vw, 30px) 0; border-bottom: 1px solid var(--line); }
+.rows .meta { font-size: 13px; color: var(--soft); }
+.rows h3 { grid-column: 1; margin: 0; font-weight: 500; font-size: clamp(22px, 2.6vw, 34px); line-height: 1.15; letter-spacing: -0.035em; transition: transform 0.45s cubic-bezier(.2,.8,.2,1); }
+.rows .go { grid-column: 2; grid-row: 1 / span 2; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); transition: background 0.3s, color 0.3s, transform 0.45s; }
+.rows a:hover h3 { transform: translateX(10px); }
+.rows a:hover .go { background: linear-gradient(135deg, var(--cy), var(--bl) 45%, var(--pu) 75%, var(--pk)); color: #fff; border-color: transparent; transform: rotate(-45deg); }
+.foot { padding: 28px clamp(18px, 4vw, 48px) 40px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 14px; color: var(--soft); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="switch" id="switch" data-mode="light">
+<nav class="nav"><a href="../index.html" aria-label="Zyncify home"><img class="lt" src="../assets/zyncify-lockup.svg" alt="Zyncify" width="102" height="30"><img class="dk" src="../assets/zyncify-lockup-dark.svg" alt="Zyncify" width="141" height="30"></a><div class="nav__end"><button class="mode" type="button" data-mode-toggle aria-pressed="false" aria-label="Switch to dark mode"><span class="mode__knob"></span><svg class="mode__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg><svg class="mode__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button><a class="nav__cta" href="https://wa.me/917337413909?text=Hi%20Zyncify%2C%20I%27d%20like%20to%20talk%20about%20my%20brand." target="_blank" rel="noopener">Start a project →</a></div></nav>
+<header class="head"><span class="micro">Journal · Schools · 4 min read</span><h1>Why parents scroll past your school, and what it&#x27;s costing your admissions</h1><p>Admission season starts months before the first form is filled. By the time parents call, most have already made a shortlist.</p></header>
+<div class="rule" aria-hidden="true"></div>
+<article class="body">
+<p>Schools invest years in great teachers, strong results and better facilities. Yet online, many of them look quiet, dated or exactly like the school down the road. Parents form their first impression on a phone screen, long before they walk through your gate.</p>
+<h2>Sound familiar?</h2>
+<ul class="list list--pain"><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></i><span>Your Instagram feels like a notice board: announcements, holiday wishes and event photos with no real story.</span></li><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></i><span>Enquiries arrive in a rush at admission time, then go silent for the rest of the year.</span></li><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></i><span>Parents ask questions on calls that your website should have answered already.</span></li><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></i><span>Your Google reviews are few, old or have never been replied to.</span></li><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></i><span>Ads run every season, but nobody can say how many admissions they actually brought in.</span></li></ul>
+<h2>Why it matters</h2>
+<p>Choosing a school is an emotional decision built on trust. If a parent can't picture what a normal day at your school feels like, they'll choose the school that shows them. The cost isn't just a few missed enquiries. It's empty seats, pressure to offer discounts, and an admissions team that spends its time explaining instead of welcoming.</p>
+<h2>What changes when it's fixed</h2>
+<ul class="list list--win"><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span>Parents arrive at your campus already half-convinced.</span></li><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span>Fewer, better enquiries from families who are a real fit.</span></li><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span>Your teachers and students become your most believable advert.</span></li><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span>A clear monthly picture of what&#x27;s bringing families in.</span></li></ul>
+<h2>How Zyncify helps</h2>
+<p>We look at your school the way a parent does, find where trust is being lost, and fix it as one connected plan across content, campaigns, your website and reviews. You work with one team, see one simple report, and get a feed you're proud to share.</p>
+<div class="cta"><h2>Sounds like your brand?</h2><p>Tell us where things stand today. We'll come back with a clear view of what's holding you back.</p><a href="https://wa.me/917337413909?text=Hi%20Zyncify%2C%20I%20read%20%22Why%20parents%20scroll%20past%20your%20school%2C%20and%20what%20it%27s%20costing%20your%20admissions%22.%20That%20sounds%20like%20us.%20Can%20we%20talk%3F" target="_blank" rel="noopener">Talk to us on WhatsApp <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</article>
+<section class="more"><span class="micro">More from the Journal</span><ul class="rows"><li><a href="great-food-quiet-tables.html"><span class="meta">Restaurants · 4 min read</span><h3>Great food, quiet tables: why your restaurant isn&#x27;t getting noticed online</h3><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li><li><a href="ads-but-no-enquiries.html"><span class="meta">Ads · 4 min read</span><h3>Spending on ads but not getting enquiries? You&#x27;re not alone</h3><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li></ul></section>
+<footer class="foot"><span>© 2026 Zyncify</span><span>Sync Minds, Shift Threadz.</span></footer>
+</div>
+<script>{const sw=document.getElementById('switch');let m='light';try{m=localStorage.getItem('zy-mode')||'light'}catch(e){}
+const apply=(x)=>{m=x;sw.dataset.mode=x;document.documentElement.style.colorScheme=x;document.querySelectorAll('[data-mode-toggle]').forEach(b=>{b.setAttribute('aria-pressed',String(x==='dark'));b.setAttribute('aria-label',x==='dark'?'Switch to light mode':'Switch to dark mode')});try{localStorage.setItem('zy-mode',x)}catch(e){}};
+apply(m);document.querySelectorAll('[data-mode-toggle]').forEach(b=>b.addEventListener('click',()=>apply(m==='light'?'dark':'light')));}</script>
+</body>
+</html>

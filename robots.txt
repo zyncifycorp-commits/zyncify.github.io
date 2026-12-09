@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zyncify.co.in/sitemap.xml

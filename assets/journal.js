@@ -137,7 +137,7 @@
     c.stroke();
   });
 
-  // Threads gather into the WhatsApp button
+  // Threads gather into the Book a call button
   const go = $('#gather'); if (go) stage(go, null, ({ c, W, H }, t) => {
     const r = go.getBoundingClientRect(), b = $('.go a').getBoundingClientRect(), bx = b.right - r.left - 14, by = b.top - r.top + b.height / 2, e = reduce ? 1 : ease((innerHeight - r.top) / (innerHeight * 0.95));
     c.clearRect(0, 0, W, H); [['#01abfb', 0], ['#ff4eb4', 1], ['#fff', 2]].forEach(([col, q]) => { c.strokeStyle = col; c.lineWidth = 1.2; c.globalAlpha = q === 2 ? 0.6 : 0.95; c.beginPath(); for (let i = q; i < 42; i += 3) { const f = i / 41 - 0.5; trace(c, 50, (u) => { const o = mix(1, ease(u), e); return [bx + (W + 20 - bx) * u, by + f * (H * 1.1 * o + 26) - H * 0.12 * o + Math.sin(u * 5 + t * 0.6 + i * 0.2) * 22 * o]; }); } c.stroke(); });

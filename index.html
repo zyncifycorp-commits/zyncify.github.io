@@ -444,77 +444,192 @@ canvas { display: block; }
 @media (max-width: 700px) { .as { left: 14px; bottom: 22px; } .as__card { width: min(292px, calc(100vw - 156px)); } }
 @media (prefers-reduced-motion: reduce) { .as, .as.nod .as__z svg { animation: none; } .as__card, .as.tuck .as__card { transition: none; } }
 
-/* Hero: the visitor's own brand, everywhere */
-.switch { --hc: #fff; } .switch[data-mode="dark"] { --hc: #171934; }
+/* Hero: threads weave the visitor's own brand name, then reshape as the page scrolls */
 .b::before { display: none; }
-.hx-c { position: absolute; z-index: 5; left: 50%; top: 51%; translate: -50% -50%; width: min(860px, 92vw); text-align: center; }
-.hx-c h1 { margin: 0; font-weight: 500; font-size: clamp(34px, 4.1vw, 64px); line-height: 0.96; letter-spacing: -0.055em; }
-.hx-c input { display: block; width: 100%; margin: 0; padding: 0 0 0.08em; border: 0; outline: 0; background: linear-gradient(95deg, var(--cy), var(--bl) 35%, var(--pu) 65%, var(--pk)); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; caret-color: var(--pk); font: 500 clamp(44px, 8.6vw, 136px)/1.15 "Poppins", system-ui, sans-serif; letter-spacing: -0.06em; text-align: center; }
-.switch[data-mode="dark"] .hx-c input { background-image: linear-gradient(95deg, var(--cy), #6f78ff 35%, #a765ff 65%, var(--pk)); }
-.hx-c p { max-width: 44ch; margin: 12px auto 26px; font-size: 17px; line-height: 1.5; color: var(--soft); }
+.hero.b { display: block; padding: 0; min-height: 0; height: 520svh; overflow: visible; }
+.tp { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; }
+.tp .nav { padding: 24px clamp(18px, 4vw, 48px); z-index: 6; }
+.tc { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hx-c { position: absolute; z-index: 5; left: 50%; top: 50%; translate: -50% -50%; width: min(1080px, 88vw); text-align: center; }
+.hx-c h1 { margin: 0; font-weight: 500; font-size: clamp(30px, 4.1vw, 60px); line-height: 1; letter-spacing: -0.05em; }
+.hx-c input { display: block; width: 100%; height: 1.36em; margin: 0; padding: 0; border: 0; outline: 0; background: linear-gradient(95deg, var(--cy), var(--bl) 35%, var(--pu) 65%, var(--pk)); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; caret-color: var(--pk); font: 600 clamp(48px, 10vw, 168px)/1.36 "Poppins", system-ui, sans-serif; text-align: center; }
+.threads .hx-c input { background: none; }
+.hx-c input::selection { background: rgb(1 171 251 / 0.2); }
+.hx-c p { max-width: 44ch; margin: 14px auto 26px; font-size: 17px; line-height: 1.5; color: var(--soft); }
 .hx-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 26px; }
 .hx-btn { display: inline-flex; align-items: center; height: 52px; padding: 0 26px; border-radius: 99px; background: var(--fg); color: var(--bg); font-weight: 500; transition: transform 0.3s; } .hx-btn:hover { transform: translateY(-2px); }
 .hx-txt { font-size: 15px; font-weight: 500; padding-bottom: 2px; border-bottom: 1.5px solid currentColor; }
-.hx { position: absolute; z-index: 2; overflow: hidden; border-radius: 22px; color: #fff; box-shadow: 0 34px 60px -30px rgb(13 16 51 / 0.55); transform: translate(calc(var(--mx, 0) * var(--d) * 1px), calc(var(--my, 0) * var(--d) * 1px)) rotate(var(--r)); }
-.hx b { display: block; font-weight: 600; line-height: 1; letter-spacing: -0.04em; overflow-wrap: anywhere; } .hx small { font-size: 13px; }
-.hx.pop b { animation: hxPop 0.3s; } @keyframes hxPop { 40% { transform: scale(1.06); } }
-.hx-reel { --r: -8deg; --d: -16; left: 3.5%; top: 15%; width: clamp(150px, 15vw, 230px); aspect-ratio: 9 / 15; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; background: radial-gradient(circle at 75% 22%, #ffd1ec 0 13%, transparent 13.5%), linear-gradient(170deg, #ff4eb4 0 42%, #8329ea 42.3% 62%, #2e30e8 62.3%); }
-.hx-reel b { margin-bottom: 8px; font-size: clamp(24px, 2.5vw, 38px); } .hx-play { position: absolute; left: 16px; top: 14px; font-size: 13px; font-weight: 500; }
-.hx-site { --r: 5deg; --d: -22; right: 2.2%; top: 14%; width: clamp(210px, 22vw, 340px); background: #fff; color: #0d1033; }
-.hx-site i { display: flex; align-items: center; padding: 11px 13px; overflow: hidden; background: #e9e9f2; font-size: 13px; font-style: normal; white-space: nowrap; } .hx-site i::before { content: ""; flex: none; width: 9px; height: 9px; margin-right: 40px; border-radius: 9px; background: #ff4eb4; box-shadow: 14px 0 #8329ea, 28px 0 #01abfb; }
-.hx-site div { padding: 26px 20px 24px; background: linear-gradient(125deg, #01abfb, #2e30e8); color: #fff; } .hx-site b { font-size: clamp(24px, 2.5vw, 38px); } .hx-site small { display: inline-block; margin-top: 14px; padding: 7px 14px; border-radius: 99px; background: #fff; color: #0d1033; font-weight: 500; }
-.hx-find { --r: 4deg; --d: -12; left: 6%; bottom: 9%; width: clamp(220px, 22vw, 320px); padding: 14px 18px; background: var(--hc); color: var(--fg); font-size: 15px; }
-.hx-find p { display: flex; align-items: center; gap: 10px; margin: 0; padding: 7px 0; overflow: hidden; white-space: nowrap; } .hx-find p + p { border-top: 1px solid var(--line); } .hx-find em { font-style: normal; font-weight: 600; } .hx-find svg { flex: none; width: 16px; fill: none; stroke: var(--cy); stroke-width: 2.4; stroke-linecap: round; }
-.hx-chat { --r: -5deg; --d: -26; right: 5.5%; bottom: 10%; width: clamp(210px, 20vw, 290px); overflow: visible; box-shadow: none; }
-.hx-chat p { margin: 0 0 8px; padding: 12px 16px; border-radius: 20px 20px 20px 5px; background: var(--hc); color: var(--fg); font-size: 15px; line-height: 1.35; box-shadow: 0 18px 40px -20px rgb(13 16 51 / 0.5); overflow-wrap: anywhere; } .hx-chat p + p { margin-left: 44px; border-radius: 20px 20px 5px 20px; background: var(--bl); color: #fff; }
+.sc { position: absolute; z-index: 4; inset: 88px clamp(18px, 6vw, 96px) 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 6vw, 96px); align-items: center; }
+.threads .sc { opacity: 0; visibility: hidden; }
+.sc h2 { margin: 0; max-width: 11ch; font-weight: 500; font-size: clamp(38px, 5.6vw, 88px); line-height: 0.98; letter-spacing: -0.05em; }
+.sc h2 + p { margin: 20px 0 0; max-width: 34ch; font-size: 18px; line-height: 1.5; color: var(--soft); }
+.sh { position: relative; justify-self: center; overflow-wrap: anywhere; }
+.sh b { display: block; font-weight: 600; line-height: 1.05; letter-spacing: -0.03em; }
+.sh--reel { height: min(62svh, 560px); aspect-ratio: 9 / 15; display: flex; flex-direction: column; justify-content: flex-end; padding: 34px 32px; }
+.sh--reel b { font-size: clamp(24px, 2.7vw, 40px); } .sh--reel small { margin-top: 8px; font-size: 15px; color: var(--soft); }
+.sh--reel svg { position: absolute; left: 50%; top: 42%; width: 64px; translate: -50% -50%; fill: var(--fg); }
+.sh--chat { width: min(460px, 100%); padding: 48px 44px; font-size: clamp(22px, 2.3vw, 32px); line-height: 1.25; font-weight: 500; letter-spacing: -0.025em; }
+.sh--graph { width: min(600px, 100%); aspect-ratio: 1.35; border: solid var(--line); border-width: 0 0 1px 1px; }
+.sh--graph span { position: absolute; font-size: 14px; color: var(--soft); } .sh--graph .y { left: 14px; top: 0; } .sh--graph .x { right: 0; bottom: -30px; }
 @media (max-width: 860px) {
-  .hx-c { top: 35%; } .hx-c p { font-size: 16px; } .hx-find, .hx-chat p + p { display: none; }
-  .hx-reel { left: 5%; top: auto; bottom: 5%; width: 32vw; max-width: 170px; padding: 14px; } .hx-play { left: 12px; } .hx-site { top: auto; right: 4%; bottom: 17%; width: 54vw; max-width: 290px; } .hx-site div { padding: 16px; } .hx-chat { right: 5%; bottom: 4%; width: 52vw; max-width: 260px; }
+  .hx-c { top: 47%; } .hx-c p { font-size: 16px; }
+  .sc { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 34px; inset: 84px 24px 36px; } .sh { grid-row: 1; }
+  .sh--reel { height: min(100%, 400px); padding: 24px 20px; } .sh--reel svg { width: 46px; } .sh--reel b { font-size: 23px; } .sh--reel small { font-size: 13px; }
+  .sh--chat { width: 84%; padding: 34px 30px; } .sh--graph { width: 90%; }
+  .sc h2 + p { margin-top: 14px; font-size: 16px; }
 }
-@media (max-width: 860px) and (max-height: 760px) { .hx-chat { display: none; } .hx-site { bottom: 6%; } .hx-c { top: 37%; } }
-@media (prefers-reduced-motion: reduce) { .hx.pop b { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero.b { height: auto; } .tp { position: relative; height: auto; overflow: visible; } .tc { height: 100svh; }
+  .hx-c { position: relative; left: 0; top: 0; translate: none; margin: 14svh auto 18svh; }
+  .sc { position: relative; inset: auto; padding: 60px clamp(18px, 6vw, 96px); } .sh--reel, .sh--chat { border: 3px solid var(--bl); border-radius: 34px; }
+}
+/* Text that fills in as it is scrolled */
+.fill i { font-style: normal; opacity: var(--o, 1); }
+.ct > .tc { z-index: 0; }
+/* ===== Full redesign: one set of threads runs through every section ===== */
+.hero.b { height: 460svh; }
+.nav__mid, .wafab { display: none !important; }
+.big { margin: 14px 0 0; max-width: 13ch; font-weight: 500; font-size: clamp(42px, 8vw, 132px); line-height: 0.94; letter-spacing: -0.055em; }
+.wrap { padding-inline: clamp(18px, 4vw, 48px); }
+.lede { max-width: 38ch; margin: 24px 0 0; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.5; color: var(--soft); }
+
+/* Problems: one knot unravels into five threads, each carrying a problem and its answer */
+.tg { position: relative; height: 330svh; color: #fff; background: #2e30e8; }
+.tg__pin { position: sticky; top: 0; height: 100svh; min-height: 600px; overflow: hidden; }
+.tg__h { position: absolute; z-index: 2; left: clamp(18px, 4vw, 48px); right: clamp(18px, 4vw, 48px); top: clamp(76px, 13svh, 130px); }
+.tg__h h2 { margin: 0; }
+.tg__l { position: absolute; z-index: 2; inset: clamp(20px, 4svh, 44px) clamp(18px, 4vw, 48px) 104px; list-style: none; margin: 0; padding: 0; display: grid; grid-template-rows: repeat(5, minmax(0, 1fr)); }
+.tg__l li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px clamp(28px, 5vw, 80px); align-items: end; padding-bottom: clamp(14px, 2.4svh, 24px); }
+.tg__l p { margin: 0; text-wrap: balance; font-weight: 500; font-size: clamp(18px, 2.15vw, 34px); line-height: 1.12; letter-spacing: -0.035em; }
+.tg__pain { opacity: calc(1 - var(--k, 1) * 0.42); } .tg__pain span { background: linear-gradient(#fff, #fff) 0 56% / calc(var(--k, 1) * 100%) 2px no-repeat; }
+.tg.live .tg__l li, .tg.live .tg__win { opacity: 0; }
+
+/* Services: a world tree of threads; three colours braid into one trunk, then part into three boughs */
+.yg { position: relative; height: 600svh; background: #07081a; color: #fff; }
+.yg__pin { position: sticky; top: 0; height: 100svh; min-height: 600px; overflow: hidden; }
+.yg__s { position: absolute; z-index: 2; left: clamp(18px, 4vw, 48px); top: 50%; translate: 0 -54%; width: min(37vw, 560px); }
+.yg__s--r { left: auto; right: clamp(18px, 4vw, 48px); }
+.yg__s h2, .yg__s h3 { margin: 0; font-weight: 500; font-size: clamp(38px, 5.2vw, 88px); line-height: 0.95; letter-spacing: -0.055em; }
+.yg__s p { max-width: 34ch; margin: 22px 0 0; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; color: #c5c9e6; }
+.yg__s .k { display: block; margin-bottom: 16px; font-size: 17px; font-weight: 500; color: var(--yc); }
+.yg__s h3.sm { font-size: clamp(32px, 3.7vw, 60px); line-height: 1.02; letter-spacing: -0.045em; }
+.yg ul { list-style: none; margin: 0; padding: 0; }
+.yg li { font-weight: 500; font-size: clamp(16px, 1.45vw, 21px); line-height: 1.2; letter-spacing: -0.02em; }
+.yg.live .yg__s { opacity: 0; visibility: hidden; }
+@media (min-width: 861px) { .yg.live li { position: absolute; z-index: 3; left: 0; top: 0; white-space: nowrap; opacity: 0; will-change: transform; } }
+.lnk { display: inline-block; margin-top: 22px; font-size: 17px; font-weight: 500; letter-spacing: 0; padding-bottom: 3px; border-bottom: 1.5px solid; }
+
+/* Work: tiles of different sizes, drifting at different speeds */
+.wl { padding-top: clamp(110px, 14vw, 210px); overflow: clip; }
+.wl__nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: clamp(44px, 6vw, 84px); }
+.wl__nums b { display: block; font-weight: 500; font-size: clamp(48px, 8.6vw, 144px); line-height: 0.9; letter-spacing: -0.07em; } .wl__nums span { display: block; margin-top: 12px; font-size: 16px; color: var(--soft); }
+.wl__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(44px, 6vw, 96px) clamp(14px, 2vw, 30px); align-items: start; margin-top: clamp(60px, 8vw, 120px); }
+.tl { grid-column: var(--c); margin: var(--mt, 0) 0 0; transform: translateY(var(--dy, 0)); }
+.tl__a { position: relative; display: block; aspect-ratio: var(--ar); border-radius: 26px; overflow: hidden; background: var(--tb); color: var(--tk); }
+.tl__a svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.3; transition: transform 0.9s cubic-bezier(.2,.8,.2,1); } .tl:hover svg { transform: scale(1.12) rotate(-2deg); }
+.tl figcaption { display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; font-size: 15px; color: var(--soft); } .tl figcaption b { display: block; font-size: clamp(18px, 1.6vw, 24px); font-weight: 500; letter-spacing: -0.03em; color: var(--fg); }
+
+/* Process: a rope of threads links four big words */
+.rp { position: relative; margin-top: clamp(80px, 9vw, 140px); padding-block: clamp(60px, 8vw, 120px) 40px; overflow: hidden; }
+.rp__l { position: relative; z-index: 1; list-style: none; margin: clamp(50px, 7vw, 100px) 0 0; padding: 0; display: grid; gap: clamp(60px, 9vw, 150px); }
+.rp__l li { width: min(640px, 100%); } .rp__l li:nth-child(even) { justify-self: end; }
+.rp__l h3 { margin: 4px 0 0 -0.05em; font-weight: 500; font-size: clamp(82px, 16vw, 250px); line-height: 0.95; letter-spacing: -0.075em; white-space: nowrap; }
+.rp__l span { font-size: 17px; font-weight: 500; } .rp__l p { max-width: 32ch; margin: 14px 0 0; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.5; color: var(--soft); }
+
+/* Journal: large rows */
+.jn { padding-top: clamp(100px, 13vw, 190px); }
+.jn ul { list-style: none; margin: clamp(44px, 6vw, 84px) 0 0; padding: 0; border-top: 1px solid var(--line); }
+.jn li a { position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr) 60px; gap: 10px 30px; align-items: center; padding: clamp(26px, 3.4vw, 52px) clamp(18px, 4vw, 48px); border-bottom: 1px solid var(--line); isolation: isolate; transition: color 0.35s; }
+.jn li a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--jc); transform: scaleY(0); transform-origin: bottom; transition: transform 0.45s cubic-bezier(.2,.8,.2,1); }
+.jn li:nth-child(1) { --jc: #01abfb; --jt: #0d1033; } .jn li:nth-child(2) { --jc: #ff4eb4; --jt: #0d1033; } .jn li:nth-child(3) { --jc: #8329ea; --jt: #fff; }
+.jn li a:hover, .jn li a:focus-visible { color: var(--jt); } .jn li a:hover::before, .jn li a:focus-visible::before { transform: none; }
+.jn small { font-size: 15px; line-height: 1.4; } .jn h3 { margin: 0; max-width: 24ch; font-weight: 500; font-size: clamp(25px, 3.7vw, 60px); line-height: 1.04; letter-spacing: -0.045em; }
+.jn li svg { width: 44px; justify-self: end; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.45s; } .jn li a:hover svg { transform: translateX(8px); }
+
+/* Brand check: one big field */
+.bc { position: relative; margin-top: clamp(100px, 13vw, 190px); padding: clamp(80px, 11vw, 170px) clamp(18px, 4vw, 48px); overflow: hidden; background: #2e30e8; color: #fff; }
+.bc .big, .bc .chk__form, .bc > span, .bc .lede { position: relative; z-index: 1; } .bc .lede { color: #dfe2ff; max-width: 46ch; }
+.bc .chk__form { display: flex; align-items: end; gap: 22px; margin-top: clamp(40px, 6vw, 80px); }
+.bc .chk__form input { flex: 1; padding: 0 0 14px; border: 0; border-bottom: 3px solid #fff; border-radius: 0; background: none; font-weight: 500; font-size: clamp(25px, 4.6vw, 72px); letter-spacing: -0.045em; line-height: 1.2; } .bc .chk__form input:focus { box-shadow: 0 3px 0 #01abfb; border-color: #01abfb; }
+.bc .chk__form input::placeholder { color: rgb(255 255 255 / 0.62); }
+.bc .chk__form button { flex: none; height: 62px; padding: 0 28px; border-radius: 99px; }
+.faq h2, .ct h2 { font-size: clamp(42px, 6.6vw, 112px); line-height: 0.94; letter-spacing: -0.055em; }
+
+/* Footer: the tagline, woven */
+.end { position: relative; background: #07081a; color: #fff; padding: clamp(56px, 7vw, 100px) 0 0; overflow: hidden; }
+.end__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 36px 80px; }
+.end__top img { display: block; height: 34px; width: auto; } .end__top p { max-width: 28ch; margin: 18px 0 0; color: #b9bdd9; }
+.end__top nav { display: flex; flex-wrap: wrap; gap: 14px clamp(30px, 5vw, 80px); } .end__top nav div { display: grid; gap: 8px; align-content: start; } .end__top nav b { font-weight: 500; color: #b9bdd9; } .end__top nav a:hover { color: #6fd0ff; }
+.end__w { position: relative; height: clamp(230px, 34vw, 560px); margin-top: 40px; } .end__w canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.end__n { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: clamp(24px, 3vw, 44px) 112px; border-top: 1px solid rgb(255 255 255 / 0.18); font-size: 15px; color: #b9bdd9; } .end__n a:not(.lnk) { color: #fff; font-weight: 500; font-size: clamp(26px, 4vw, 60px); line-height: 1; letter-spacing: -0.045em; }
+
+/* Floating menu */
+.dk { position: fixed; z-index: 60; left: 50%; bottom: 18px; translate: -50% 0; display: flex; align-items: center; gap: 18px; width: max-content; height: 60px; padding: 0 6px; border-radius: 99px; background: #0d1033; color: #fff; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16), 0 20px 44px -18px rgb(13 16 51 / 0.7); }
+.dk > a:not(.dk__w) { display: grid; } .dk > * { flex: none; } .dk img { height: 28px; width: auto; max-width: none; }
+.dk__m, .dk__w { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; color: #fff; cursor: pointer; } .dk__m { background: rgb(255 255 255 / 0.12); } .dk__w { background: linear-gradient(135deg, var(--cy), var(--bl) 45%, var(--pu) 75%, var(--pk)); } .dk__w svg { width: 25px; }
+.dk__m i { grid-area: 1 / 1; width: 20px; height: 2px; border-radius: 2px; background: #fff; transition: transform 0.35s; } .dk__m i:first-child { transform: translateY(-4px); } .dk__m i:last-child { transform: translateY(4px); }
+.dk__m[aria-expanded="true"] i:first-child { transform: rotate(45deg); } .dk__m[aria-expanded="true"] i:last-child { transform: rotate(-45deg); }
+.dk :focus-visible, .mn :focus-visible { outline: 3px solid var(--cy); outline-offset: 3px; }
+.mn { position: fixed; inset: 0; z-index: 55; display: flex; flex-direction: column; justify-content: center; overflow-y: auto; padding: 40px clamp(18px, 4vw, 48px) 110px; background: #2e30e8; color: #fff; clip-path: circle(0 at 50% 100%); visibility: hidden; transition: clip-path 0.6s cubic-bezier(.6,0,.2,1), visibility 0s 0.6s; }
+.mn.on { clip-path: circle(150% at 50% 100%); visibility: visible; transition: clip-path 0.7s cubic-bezier(.4,0,.2,1); }
+.mn a { width: fit-content; font-weight: 500; font-size: clamp(42px, min(9vw, 11.5svh), 118px); line-height: 1.04; letter-spacing: -0.06em; transition: transform 0.4s; } .mn a:hover { transform: translateX(20px); color: #aee4ff; }
+
+@media (max-width: 900px) { .as { bottom: 92px; } }
+@media (max-width: 860px) {
+  .sc { inset: 84px 24px 104px; }
+  .tg__l { inset: 18px 18px 152px; } .tg__l li { grid-template-columns: 1fr; align-content: end; padding-bottom: 11px; } .tg__l p { font-size: clamp(15px, 2.15svh, 19px); line-height: 1.16; letter-spacing: -0.025em; }
+  .yg.live .tc { -webkit-mask: linear-gradient(#000 0 42%, transparent 56%); mask: linear-gradient(#000 0 42%, transparent 56%); }
+  .yg__s, .yg__s--r { left: 18px; right: 18px; top: auto; bottom: 156px; translate: none; width: auto; } .yg__s h2, .yg__s h3 { font-size: clamp(33px, 9.4vw, 52px); } .yg__s h3.sm { font-size: 30px; } .yg__s .k { margin-bottom: 8px; font-size: 15px; } .yg__s p { margin-top: 12px; font-size: 16px; line-height: 1.4; } .yg ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; margin-top: 16px; } .yg li { font-size: 14.5px; }
+  .rp .tc { opacity: 0.3; }
+  .wl__nums { grid-template-columns: 1fr 1fr; gap: 34px 20px; }
+  .wl__grid { grid-template-columns: 1fr 1fr; gap: 36px 14px; } .tl { grid-column: auto; margin-top: 0; } .tl:nth-child(4n+1), .tl:nth-child(4n) { grid-column: 1 / -1; } .tl figcaption > span:last-child { display: none; }
+  .jn li a { grid-template-columns: minmax(0, 1fr) 36px; } .jn small { grid-column: 1 / -1; } .jn li svg { width: 32px; }
+  .bc .chk__form { display: grid; }
+  .end__n { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { #tc2 { display: none; } .tg, .tg__pin { height: auto; } .tg__pin { position: relative; padding: 90px 0 60px; } .tg__h { position: relative; top: 0; margin-bottom: 40px; } .tg__l { position: relative; inset: auto; margin-inline: clamp(18px, 4vw, 48px); } .tg__l li { padding-top: 34px; } 
+  .yg, .yg__pin { height: auto; } .yg__pin { position: relative; padding: 78svh 0 90px; } .yg .tc { height: 76svh; } .yg__s, .yg__s--r { position: relative; left: 0; right: auto; top: 0; bottom: auto; translate: none; width: auto; margin: 0 clamp(18px, 4vw, 48px) 60px; } .yg ul { margin: 18px clamp(18px, 4vw, 48px) 0; } .hero.b { height: auto; } }
 </style>
 <section class="hero b" id="b">
+<div class="tp" id="tp">
+  <canvas class="tc" id="tc" aria-hidden="true"></canvas>
   <nav class="nav"><span><img class="logo-lt" src="assets/zyncify-lockup.svg" alt="Zyncify" width="102" height="30"><img class="logo-dk" src="assets/zyncify-lockup-dark.svg" alt="Zyncify" width="141" height="30"></span><div class="nav__mid"><a href="#what">Services</a><a href="#proof">Work</a><a href="#journal">Journal</a><a href="#contact">Contact</a></div><div class="nav__end"><button class="mode" type="button" data-mode-toggle aria-pressed="false" aria-label="Switch to dark mode"><span class="mode__knob"></span><svg class="mode__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg><svg class="mode__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button><a class="nav__cta" href="#contact">Start a project →</a></div></nav>
-  <div aria-hidden="true">
-    <div class="hx hx-reel"><span class="hx-play">▶ Reel</span><b data-n></b><small>The one everyone's sharing</small></div>
-    <div class="hx hx-site"><i><span data-slug></span></i><div><b data-n></b><small>Book now</small></div></div>
-    <div class="hx hx-find"><p><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><span><em data-n></em> near me</span></p><p><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><span><em data-n></em> timings</span></p><p><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><span><em data-n></em> reviews</span></p></div>
-    <div class="hx hx-chat"><p>Hi, is this <span data-n></span>? I saw your reel!</p><p>Yes! How can we help?</p></div>
-  </div>
-  <div class="hx-c">
+  <div class="hx-c" data-s="0">
     <h1><label for="nm">Imagine everyone knew<span class="sr"> your brand</span></label></h1>
     <input id="nm" value="Your brand" maxlength="22" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Your brand name">
     <p>Type your brand's name. Then let us make it real with social media, ads, content and websites, all from one digital growth studio.</p>
     <div class="hx-cta"><a class="hx-btn" id="go" href="https://wa.me/917337413909" target="_blank" rel="noopener">Make it real →</a><a class="hx-txt" href="#check">Get a free brand check →</a></div>
   </div>
+  <div class="sc" data-s="1"><div><h2>They stop scrolling.</h2><p>Reels, creatives and words that sound unmistakably like you.</p></div>
+    <div class="sh sh--reel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8c0 .8.9 1.3 1.6.9l11.6-7.4a1 1 0 0 0 0-1.8L8.600 3.700C7.900 3.300 7 3.800 7 4.600z"/></svg><b data-n>Your brand</b><small>The one everyone's sharing</small></div></div>
+  <div class="sc" data-s="2"><div><h2>They message you.</h2><p>Social media and websites that turn attention into calls, enquiries and bookings.</p></div>
+    <div class="sh sh--chat">Hi, is this <span data-n>Your brand</span>? I saw your reel!</div></div>
+  <div class="sc" data-s="3"><div><h2>And it keeps growing.</h2><p>Ads with every rupee accounted for, and a clear report every month.</p></div>
+    <div class="sh sh--graph"><span class="y">Enquiries</span><span class="x">Time</span></div></div>
+</div>
 </section>
 
 
 
 <!-- Problems -->
-<section class="pn" id="problems" aria-labelledby="pn-title">
-  <div class="sec__top"><div><span class="micro sec__k">Sound familiar?</span><h2 id="pn-title">Good brands go unnoticed every day.</h2></div><p>Most businesses we meet aren't short on effort. They're short on the right kind of attention. Here's what changes when we step in.</p></div>
-  <div class="pn__head micro" aria-hidden="true"><span>Right now</span><span></span><span>With Zyncify</span></div>
-  <ul class="pn__list" id="pnList"><li class="pn__row" style="--i:0"><p class="pn__pain"><span>You post every day, but the phone doesn&#x27;t ring.</span></p><span class="pn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><p class="pn__win">Content that brings in enquiries, not just likes.</p></li><li class="pn__row" style="--i:1"><p class="pn__pain"><span>Your ads get views, not customers.</span></p><span class="pn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><p class="pn__win">Ads that reach people ready to buy, with every rupee accounted for.</p></li><li class="pn__row" style="--i:2"><p class="pn__pain"><span>Your feed doesn&#x27;t look like the brand you are.</span></p><span class="pn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><p class="pn__win">One look and one voice people recognise in a second.</p></li><li class="pn__row" style="--i:3"><p class="pn__pain"><span>Your website is dated, or you don&#x27;t have one.</span></p><span class="pn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><p class="pn__win">A fast website that turns visitors into calls and bookings.</p></li><li class="pn__row" style="--i:4"><p class="pn__pain"><span>You don&#x27;t have time to do all of this yourself.</span></p><span class="pn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><p class="pn__win">One team handles it every month while you run your business.</p></li></ul>
-</section>
+<section class="tg" id="problems" aria-labelledby="pn-title"><div class="tg__pin"><canvas class="tc" id="tgc" aria-hidden="true"></canvas>
+<div class="tg__h"><h2 class="big fill" id="pn-title">Good brands go unnoticed every day.</h2></div>
+<ul class="tg__l"><li><p class="tg__pain"><span>You post every day, but the phone doesn't ring.</span></p><p class="tg__win">Content that brings in enquiries, not just likes.</p></li><li><p class="tg__pain"><span>Your ads get views, not customers.</span></p><p class="tg__win">Ads that reach people ready to buy, with every rupee accounted for.</p></li><li><p class="tg__pain"><span>Your feed doesn't look like the brand you are.</span></p><p class="tg__win">One look and one voice people recognise in a second.</p></li><li><p class="tg__pain"><span>Your website is dated, or you don't have one.</span></p><p class="tg__win">A fast website that turns visitors into calls and bookings.</p></li><li><p class="tg__pain"><span>You don't have time to do all of this yourself.</span></p><p class="tg__win">One team handles it every month while you run your business.</p></li></ul>
+</div></section>
 
 <!-- What we do -->
-<section class="svcs" id="what" aria-labelledby="what-title">
-  <div class="sec__top"><div><span class="micro sec__k">What we do</span><h2 id="what-title">One studio for everything your brand does online.</h2></div><p>Pick one service or hand us the whole thing. Either way, it all works towards the same goal: more people choosing you.</p></div>
-  <div class="svcs__grid"><article class="svc svc--1"><div class="svc__head"><span class="svc__n">01</span><span class="micro">Digital marketing</span></div><h3>Get found. Get followed. Get chosen.</h3><p>Social media, paid ads and SEO that turn attention into enquiries, bookings and sales.</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Social media management</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Social media strategy</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Paid marketing</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>SEO</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Performance marketing</li></ul></article><article class="svc svc--2"><div class="svc__head"><span class="svc__n">02</span><span class="micro">Creative and content</span></div><h3>Content people stop scrolling for.</h3><p>Reels, creatives and words that sound unmistakably like you, built around one clear idea.</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Brand communication</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Reels and video content</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Social media creatives</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Content strategy</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Copywriting</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Campaign concepts</li></ul></article><article class="svc svc--3"><div class="svc__head"><span class="svc__n">03</span><span class="micro">Digital experiences</span></div><h3>Websites that work as hard as you do.</h3><p>Fast, sharp websites and landing pages that turn visitors into customers.</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Website design</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Website development</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Landing pages</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Digital experiences</li></ul></article></div>
-  <p class="svcs__price">Plans start from <b>₹10,000 a month</b>, shaped around what your brand actually needs. <a href="#contact">Get a plan →</a></p>
-</section>
+<section class="yg" id="what" aria-labelledby="what-title"><div class="yg__pin"><canvas class="tc" id="ygc" aria-hidden="true"></canvas><div class="yg__s"><h2 id="what-title">One studio for everything your brand does online.</h2><p>Pick one service or hand us the whole thing. Either way, it all works towards the same goal: more people choosing you.</p></div><div class="yg__s" style="--yc:#4cc4ff"><span class="k">Digital marketing</span><h3>Get found. Get followed. Get chosen.</h3><p>Social media, paid ads and SEO that turn attention into enquiries, bookings and sales.</p><ul><li>Social media management</li><li>Social media strategy</li><li>Paid marketing</li><li>SEO</li><li>Performance marketing</li></ul></div><div class="yg__s yg__s--r" style="--yc:#ff7cc8"><span class="k">Creative and content</span><h3>Content people stop scrolling for.</h3><p>Reels, creatives and words that sound unmistakably like you, built around one clear idea.</p><ul><li>Brand communication</li><li>Reels and video content</li><li>Social media creatives</li><li>Content strategy</li><li>Copywriting</li><li>Campaign concepts</li></ul></div><div class="yg__s" style="--yc:#c39bff"><span class="k">Digital experiences</span><h3>Websites that work as hard as you do.</h3><p>Fast, sharp websites and landing pages that turn visitors into customers.</p><ul><li>Website design</li><li>Website development</li><li>Landing pages</li><li>Digital experiences</li></ul></div><div class="yg__s"><h3 class="sm">Plans start from ₹10,000 a month, shaped around what your brand actually needs.</h3><a class="lnk" href="#contact">Get a plan →</a></div></div></section>
 
 <!-- Proof -->
-<section class="work" id="proof" aria-labelledby="proof-title">
-  <div class="sec__top"><div><span class="micro sec__k">Work</span><h2 id="proof-title">Work that pulls its weight.</h2></div><p>Reels, posts, ads and websites we've made for brands like yours. Pick any piece to see it up close.</p></div>
-  <div class="b__stats micro"><div><b>2+</b><span>Years</span></div><div><b>20+</b><span>Brands</span></div><div><b>50+</b><span>Campaigns</span></div><div><b>1.5x</b><span>Return on ads</span></div></div>
-  <div class="work__field" id="workField">
-    <div class="work__row"><button class="wk wk--1" type="button" style="--i:0;--dx:71px;--dy:-82px;--rz:0deg" aria-label="Reel: case study coming soon"><span class="wk__t">Reel</span><span class="wk__more"><b>Client name</b><span>Case study coming soon</span></span></button><button class="wk wk--2" type="button" style="--i:1;--dx:-211px;--dy:-102px;--rz:9deg" aria-label="Post: case study coming soon"><span class="wk__t">Post</span><span class="wk__more"><b>Client name</b><span>Case study coming soon</span></span></button><button class="wk wk--3" type="button" style="--i:2;--dx:-164px;--dy:-27px;--rz:12deg" aria-label="Ad: case study coming soon"><span class="wk__t">Ad</span><span class="wk__more"><b>Client name</b><span>Case study coming soon</span></span></button><button class="wk wk--4" type="button" style="--i:3;--dx:-201px;--dy:112px;--rz:7deg" aria-label="Website: case study coming soon"><span class="wk__t">Website</span><span class="wk__more"><b>Client name</b><span>Case study coming soon</span></span></button><button class="wk wk--5" type="button" style="--i:4;--dx:-41px;--dy:-111px;--rz:-20deg" aria-label="Reel: case study coming soon"><span class="wk__t">Reel</span><span class="wk__more"><b>Client name</b><span>Case study coming soon</span></span></button><button class="wk wk--6" type="button" style="--i:5;--dx:184px;--dy:-13px;--rz:-21deg" aria-label="Carousel: case study coming soon"><span class="wk__t">Carousel</span><span class="wk__more"><b>Client name</b><span>Case study coming soon</span></span></button></div>
-    <div class="work__row"><button class="wk wk--7" type="button" style="--i:6;--dx:-14px;--dy:-97px;--rz:10deg" aria-label="Ad: case study coming soon"><span class="wk__t">Ad</span><span class="wk__more"><b>Client name</b><span>Case study coming soon</span></span></button><button class="wk wk--8" type="button" style="--i:7;--dx:174px;--dy:-105px;--rz:11deg" aria-label="Reel: case study coming soon"><span class="wk__t">Reel</span><span class="wk__more"><b>Client name</b><span>Case study coming soon</span></span></button><button class="wk wk--1" type="button" style="--i:8;--dx:-134px;--dy:-63px;--rz:15deg" aria-label="Post: case study coming soon"><span class="wk__t">Post</span><span class="wk__more"><b>Client name</b><span>Case study coming soon</span></span></button><button class="wk wk--2" type="button" style="--i:9;--dx:-197px;--dy:27px;--rz:12deg" aria-label="Website: case study coming soon"><span class="wk__t">Website</span><span class="wk__more"><b>Client name</b><span>Case study coming soon</span></span></button><button class="wk wk--3" type="button" style="--i:10;--dx:146px;--dy:-108px;--rz:-11deg" aria-label="Reel: case study coming soon"><span class="wk__t">Reel</span><span class="wk__more"><b>Client name</b><span>Case study coming soon</span></span></button><button class="wk wk--4" type="button" style="--i:11;--dx:-213px;--dy:22px;--rz:-17deg" aria-label="Campaign: case study coming soon"><span class="wk__t">Campaign</span><span class="wk__more"><b>Client name</b><span>Case study coming soon</span></span></button></div>
-  </div>
-</section>
+<section class="wl wrap" id="proof" aria-labelledby="proof-title"><h2 class="big" id="proof-title">Work that pulls its weight.</h2><div class="wl__nums"><div><b>2+</b><span>Years</span></div><div><b>20+</b><span>Brands</span></div><div><b>50+</b><span>Campaigns</span></div><div><b>1.5x</b><span>Return on ads</span></div></div>
+<div class="wl__grid" id="workField"><figure class="tl" style="--c:1 / 7;--ar:4 / 5;--tb:#2e30e8;--tk:#fff;--mt:0"><span class="tl__a"><svg data-art="rise" aria-hidden="true"></svg></span><figcaption><span><b>Client name</b>Case study coming soon</span><span>Reel</span></figcaption></figure>
+<figure class="tl" style="--c:8 / 13;--ar:1 / 1;--tb:#ff4eb4;--tk:#0d1033;--mt:16vw"><span class="tl__a"><svg data-art="ring" aria-hidden="true"></svg></span><figcaption><span><b>Client name</b>Case study coming soon</span><span>Post</span></figcaption></figure>
+<figure class="tl" style="--c:2 / 6;--ar:1 / 1;--tb:#0d1033;--tk:#01abfb;--mt:0"><span class="tl__a"><svg data-art="frame" aria-hidden="true"></svg></span><figcaption><span><b>Client name</b>Case study coming soon</span><span>Website</span></figcaption></figure>
+<figure class="tl" style="--c:7 / 13;--ar:16 / 11;--tb:#01abfb;--tk:#0d1033;--mt:6vw"><span class="tl__a"><svg data-art="twist" aria-hidden="true"></svg></span><figcaption><span><b>Client name</b>Case study coming soon</span><span>Ad</span></figcaption></figure>
+<figure class="tl" style="--c:1 / 8;--ar:16 / 11;--tb:#8329ea;--tk:#fff;--mt:0"><span class="tl__a"><svg data-art="wave" aria-hidden="true"></svg></span><figcaption><span><b>Client name</b>Case study coming soon</span><span>Campaign</span></figcaption></figure>
+<figure class="tl" style="--c:9 / 13;--ar:4 / 5;--tb:#0d1033;--tk:#ff4eb4;--mt:8vw"><span class="tl__a"><svg data-art="gather" aria-hidden="true"></svg></span><figcaption><span><b>Client name</b>Case study coming soon</span><span>Reel</span></figcaption></figure>
+<figure class="tl" style="--c:1 / 5;--ar:4 / 5;--tb:#01abfb;--tk:#0d1033;--mt:0"><span class="tl__a"><svg data-art="ring" aria-hidden="true"></svg></span><figcaption><span><b>Client name</b>Case study coming soon</span><span>Carousel</span></figcaption></figure>
+<figure class="tl" style="--c:6 / 13;--ar:16 / 10;--tb:#ff4eb4;--tk:#0d1033;--mt:4vw"><span class="tl__a"><svg data-art="rise" aria-hidden="true"></svg></span><figcaption><span><b>Client name</b>Case study coming soon</span><span>Website</span></figcaption></figure></div></section>
 
 
 <!-- Who we work with -->
@@ -524,29 +639,17 @@ canvas { display: block; }
     <div class="who__row" data-dir="-1" aria-hidden="true"><span>Schools</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><defs><linearGradient id="wz" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#01abfb"/><stop offset=".35" stop-color="#2e30e8"/><stop offset=".73" stop-color="#8329ea"/><stop offset="1" stop-color="#ff4eb4"/></linearGradient></defs><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg><span class="o">Cafés</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg><span>Startups</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg><span class="o">Clinics</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg><span>Fashion</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg><span class="o">Real estate</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg><span>Pubs</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg><span class="o">Gyms</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg><span>Schools</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg><span class="o">Cafés</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg><span>Startups</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg><span class="o">Clinics</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg><span>Fashion</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg><span class="o">Real estate</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg><span>Pubs</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg><span class="o">Gyms</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg></div>
     <div class="who__row" data-dir="1" aria-hidden="true"><span>Restaurants</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg><span class="o">D2C brands</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg><span>Colleges</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg><span class="o">Salons</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg><span>Retail</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg><span class="o">Events</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg><span>Interiors</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg><span class="o">Jewellery</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg><span>Restaurants</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg><span class="o">D2C brands</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg><span>Colleges</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg><span class="o">Salons</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg><span>Retail</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg><span class="o">Events</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg><span>Interiors</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg><span class="o">Jewellery</span><svg viewBox="292.76 174.43 494.07 494.07" aria-hidden="true"><rect fill="url(#wz)" x="292.76" y="174.43" width="494.07" height="494.07" rx="69.65"/><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg></div>
   </div>
-  <div class="who__foot"><p>From a neighbourhood café to a multi-campus school, if people can buy it, we can make them notice it.</p><a class="who__cta" href="#who">Tell us about your brand →</a></div>
+  <div class="who__foot"><p>From a neighbourhood café to a multi-campus school, if people can buy it, we can make them notice it.</p><a class="who__cta" href="#contact">Tell us about your brand →</a></div>
 </section>
 
 <!-- How we work -->
-<section class="hows" id="how" aria-labelledby="how-title">
-  <div class="sec__top"><div><span class="micro sec__k">How we work</span><h2 id="how-title">Four steps. Every month.</h2></div><p>No mystery and no black box. You always know what we're doing and why.</p></div>
-  <ol class="hows__row" id="howRow"><span class="hows__line" aria-hidden="true"></span><li class="hw" style="--i:0"><span class="hw__dot" aria-hidden="true"></span><span class="micro hw__when">Days 1 to 5</span><h3>Sync<span>.</span></h3><p>We learn your goals, your audience and what makes you different, then audit what you already have.</p></li><li class="hw" style="--i:1"><span class="hw__dot" aria-hidden="true"></span><span class="micro hw__when">Days 5 to 10</span><h3>Plan<span>.</span></h3><p>A month of content, campaigns and budgets, mapped out and signed off by you before anything goes live.</p></li><li class="hw" style="--i:2"><span class="hw__dot" aria-hidden="true"></span><span class="micro hw__when">All month</span><h3>Create<span>.</span></h3><p>Shoots, reels, creatives and copy, made in-house and always on brand.</p></li><li class="hw" style="--i:3"><span class="hw__dot" aria-hidden="true"></span><span class="micro hw__when">Month end</span><h3>Grow<span>.</span></h3><p>A clear report on what worked, and a sharper plan for next month.</p></li></ol>
-</section>
-<section class="jr" id="journal" aria-labelledby="jr-title">
-  <div class="sec__top"><div><span class="micro sec__k">Journal</span><h2 id="jr-title">Problems we fix, in plain words.</h2></div><p>Short reads on the growth problems brands run into most. <a class="jr__all" href="/journal/">All articles →</a></p></div>
-  <ul class="jc__list"><li><a class="jc jc--1" href="journal/parents-scroll-past-your-school.html"><span class="jc__art" aria-hidden="true"><i></i><i></i><i></i></span><span class="jc__body"><span class="jc__meta">Schools · 4 min read</span><h3>Why parents scroll past your school, and what it&#x27;s costing your admissions</h3><span class="jc__go">Read <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a></li><li><a class="jc jc--2" href="journal/great-food-quiet-tables.html"><span class="jc__art" aria-hidden="true"><i></i><i></i><i></i></span><span class="jc__body"><span class="jc__meta">Restaurants · 4 min read</span><h3>Great food, quiet tables: why your restaurant isn&#x27;t getting noticed online</h3><span class="jc__go">Read <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a></li><li><a class="jc jc--3" href="journal/ads-but-no-enquiries.html"><span class="jc__art" aria-hidden="true"><i></i><i></i><i></i></span><span class="jc__body"><span class="jc__meta">Ads · 4 min read</span><h3>Spending on ads but not getting enquiries? You&#x27;re not alone</h3><span class="jc__go">Read <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a></li></ul>
-</section>
-<section class="chk" id="check" aria-labelledby="chk-title">
-  <div class="chk__card">
-    <div class="chk__glow" aria-hidden="true"></div>
-    <div class="chk__txt"><span class="micro">Free brand check</span><h2 id="chk-title">Not sure where to start?</h2><p>Send us your Instagram handle or website. We'll come back with the three things holding your brand back. Free, and no strings attached.</p></div>
-    <form class="chk__form" id="chkForm"><label class="sr" for="chkIn">Instagram handle or website</label><input id="chkIn" type="text" placeholder="@yourbrand or website" autocomplete="off"><button type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Get my free check</button></form>
-  </div>
-</section>
+<section class="rp wrap" id="how" aria-labelledby="how-title"><canvas class="tc" id="rpc" aria-hidden="true"></canvas><div style="position:relative;z-index:1"><h2 class="big" id="how-title">Four steps. Every month.</h2><p class="lede">No mystery and no black box. You always know what we're doing and why.</p></div><ol class="rp__l" id="howRow"><li><span>Days 1 to 5</span><h3>Sync.</h3><p>We learn your goals, your audience and what makes you different, then audit what you already have.</p></li><li><span>Days 5 to 10</span><h3>Plan.</h3><p>A month of content, campaigns and budgets, mapped out and signed off by you before anything goes live.</p></li><li><span>All month</span><h3>Create.</h3><p>Shoots, reels, creatives and copy, made in-house and always on brand.</p></li><li><span>Month end</span><h3>Grow.</h3><p>A clear report on what worked, and a sharper plan for next month.</p></li></ol></section>
+<section class="jn" id="journal" aria-labelledby="jr-title"><div class="wrap"><h2 class="big" id="jr-title">Problems we fix, in plain words.</h2></div><ul><li><a href="journal/parents-scroll-past-your-school.html"><small>Schools<br>4 min read</small><h3>Why parents scroll past your school, and what it's costing your admissions</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li><li><a href="journal/great-food-quiet-tables.html"><small>Restaurants<br>4 min read</small><h3>Great food, quiet tables: why your restaurant isn't getting noticed online</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li><li><a href="journal/ads-but-no-enquiries.html"><small>Ads<br>4 min read</small><h3>Spending on ads but not getting enquiries? You're not alone</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li></ul></section>
+<section class="bc" id="check" aria-labelledby="chk-title"><canvas class="tc" id="bcc" aria-hidden="true"></canvas><h2 class="big" id="chk-title" style="margin:0">Not sure where to start?</h2><p class="lede">Send us your Instagram handle or website. We'll come back with the three things holding your brand back. Free, and no strings attached.</p><form class="chk__form" id="chkForm"><label class="sr" for="chkIn">Instagram handle or website</label><input id="chkIn" type="text" placeholder="@yourbrand or website" autocomplete="off"><button type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Get my free check</button></form></section>
 <section class="faq" id="faq" aria-labelledby="faq-title">
   <div class="faq__grid"><div><span class="micro sec__k">Questions</span><h2 id="faq-title">Before you ask.</h2><p class="faq__more">Something else on your mind? <a href="https://wa.me/917337413909?text=Hi%20Zyncify%2C%20I%20have%20a%20question." target="_blank" rel="noopener">Ask us on WhatsApp →</a></p></div><div class="faq__list"><details class="fq"><summary><span>What does it cost?</span><i aria-hidden="true"></i></summary><p>Plans start from ₹10,000 a month. Every brand is different, so we put a plan together after a quick chat about your goals, and you see the exact figure before anything starts.</p></details><details class="fq"><summary><span>Who pays for the ads?</span><i aria-hidden="true"></i></summary><p>Your ad budget goes straight from your account to Meta or Google, so you always stay in control of the spend. Our fee covers the planning, creatives and day-to-day management.</p></details><details class="fq"><summary><span>Can I start with just one service?</span><i aria-hidden="true"></i></summary><p>Yes. Some brands start with social media or a website and add more later. Others hand us everything from day one.</p></details><details class="fq"><summary><span>What do you need from me?</span><i aria-hidden="true"></i></summary><p>A short chat about your brand, access to your accounts, and a quick sign-off on each month&#x27;s plan. We handle the rest.</p></details><details class="fq"><summary><span>How will I know it&#x27;s working?</span><i aria-hidden="true"></i></summary><p>At the end of every month you get a clear report on what worked, what didn&#x27;t, and what we&#x27;re changing next month. No jargon.</p></details></div></div>
 </section>
-<section class="ct" id="contact" aria-labelledby="ct-title">
+<section class="ct" id="contact" aria-labelledby="ct-title"><canvas class="tc" id="tc2" aria-hidden="true"></canvas>
   <div class="ct__glow" aria-hidden="true"></div>
   <div class="ct__grid">
     <div>
@@ -582,14 +685,14 @@ canvas { display: block; }
     </form>
   </div>
 </section>
-<footer class="ft">
-  <div class="ft__top">
-    <div class="ft__brand"><img class="ft__logo lt" src="assets/zyncify-lockup.svg" alt="Zyncify" width="102" height="30"><img class="ft__logo dk" src="assets/zyncify-lockup-dark.svg" alt="Zyncify" width="141" height="30"><p>A digital growth studio for brands that want to be noticed.</p></div>
-    <nav class="ft__col" aria-label="Footer"><span>Explore</span><a href="#what">Services</a><a href="#proof">Work</a><a href="#how">Process</a><a href="#journal">Journal</a></nav>
-    <div class="ft__col"><span>Talk to us</span><a href="https://wa.me/917337413909" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:mahesh@zyncify.co.in">mahesh@zyncify.co.in</a><a href="https://www.instagram.com/zyncifycorp" target="_blank" rel="noopener">Instagram</a></div>
-  </div>
-  <div class="ft__row"><span>© 2026 Zyncify</span><a href="#b">Back to top ↑</a></div>
+<footer class="end">
+  <div class="wrap end__top"><div><img src="assets/zyncify-lockup-dark.svg" alt="Zyncify" width="160" height="34"><p>A digital growth studio for brands that want to be noticed.</p></div>
+  <nav aria-label="Footer"><div><b>Explore</b><a href="#what">Services</a><a href="#proof">Work</a><a href="#how">Process</a><a href="journal/">Journal</a></div><div><b>Talk to us</b><a href="https://wa.me/917337413909" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:mahesh@zyncify.co.in">mahesh@zyncify.co.in</a><a href="https://www.instagram.com/zyncifycorp" target="_blank" rel="noopener">Instagram</a></div></nav></div>
+  <div class="end__w"><canvas id="endc" role="img" aria-label="Sync Minds, Shift Threadz."></canvas></div>
+  <div class="wrap end__n"><a href="journal/">Next: read the Journal →</a><span>© 2026 Zyncify</span></div>
 </footer>
+<div class="mn" id="menu"><a href="#b">Home</a><a href="#what">Services</a><a href="#proof">Work</a><a href="#how">Process</a><a href="#journal">Journal</a><a href="#contact">Contact</a></div>
+<div class="dk"><button class="dk__m" id="dkm" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button><a href="#b" aria-label="Zyncify, back to top"><img src="assets/zyncify-lockup-dark.svg" alt="" width="132" height="28"></a><a class="dk__w" href="https://wa.me/917337413909?text=Hi%20Zyncify%2C%20I%27d%20like%20to%20talk%20about%20my%20brand." target="_blank" rel="noopener" aria-label="Chat with Zyncify on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a></div>
 <a class="wafab" id="wafab" href="https://wa.me/917337413909?text=Hi%20Zyncify%2C%20I%27d%20like%20to%20talk%20about%20my%20brand." target="_blank" rel="noopener" aria-label="Chat with Zyncify on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
 <aside class="as" id="as" aria-label="Zyncify assistant" hidden>
   <button class="as__z" id="asZ" type="button" aria-expanded="true" aria-controls="asCard" aria-label="Zyncify assistant"><svg viewBox="368 236 344 372" aria-hidden="true"><path fill="#fff" d="M704.52,284.01c0,15.44-4.52,22.6-7.98,28.5l-103.69,176.62c-5.72,9.75-18.27,13.02-28.02,7.3l-14.3-8.39c-9.75-5.73-13.01-18.27-7.29-28.02l81.12-138.19c4.2-7.16-.96-16.17-9.26-16.17h-207.73c-17.34,0-31.95-13.68-32.3-31.01-.18-9.01,3.39-17.18,9.27-23.06s13.65-9.27,22.4-9.27h259.76C688.61,242.68,704.33,262.83,704.52,284.01Z"/><path fill="#fff" d="M375.07,558.93c0-15.44,4.52-22.6,7.98-28.5l103.69-176.62c5.72-9.75,18.27-13.02,28.02-7.3l14.3,8.39c9.75,5.73,13.01,18.27,7.29,28.02l-81.12,138.19c-4.2,7.15.96,16.17,9.26,16.17h207.73c17.34,0,31.94,13.67,32.3,31.01.18,9.01-3.39,17.18-9.27,23.06s-13.65,9.27-22.4,9.27h-259.76C390.98,600.26,375.26,580.11,375.07,558.93Z"/></svg></button>
@@ -632,33 +735,213 @@ document.querySelectorAll('[data-mode-toggle]').forEach((btn) => btn.addEventLis
 
 // Hero: whatever name is typed shows up on every card, and is remembered for the assistant and the brief
 let brand = '';
+// Threads: rows of thread run across the screen and thicken where they pass through the letters.
+// On scroll the same threads twist into a reel frame, a chat bubble and a rising graph.
+let weave = () => {};
+{
+  const hero = document.getElementById('b'), tp = document.getElementById('tp'), cv = document.getElementById('tc'), c = cv.getContext('2d');
+  const nm = document.getElementById('nm'), scenes = [...tp.querySelectorAll('[data-s]')], shapes = [...tp.querySelectorAll('.sh')];
+  const off = document.createElement('canvas'), o = off.getContext('2d', { willReadFrequently: true });
+  const NS = 'http://www.w3.org/2000/svg', TAU = Math.PI * 2;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), smooth = (v) => v * v * (3 - 2 * v), mix = (a, b, p) => a + (b - a) * p;
+  let W = 0, H = 0, N = 0, A = 0, M = 0, small = false, text = 'Your brand';
+  let xs, mask, w, rows, box, paths = [], s = 0, kick = 0, seen = true, last = 0, time = 0;
+  const mouse = { x: -999, y: -999, on: 0 };
+
+  // where the letters are: draw the name off screen and sample it along every thread
+  const letters = () => {
+    const wide = nm.clientWidth;
+    o.font = '600 100px Poppins, system-ui, sans-serif';
+    const fs = Math.min(168, Math.max(52, W * 0.12), H * 0.24, wide * 0.97 / (o.measureText(text).width / 100));
+    nm.style.fontSize = fs + 'px';
+    const tf = scenes[0].style.transform; scenes[0].style.transform = 'none';
+    const r = nm.getBoundingClientRect(), t = tp.getBoundingClientRect();
+    scenes[0].style.transform = tf;
+    const font = `600 ${fs}px Poppins, system-ui, sans-serif`;
+    o.font = font; const m = o.measureText(text), tw = m.width, mid = r.left - t.left + r.width / 2;
+    const asc = m.fontBoundingBoxAscent || fs * 1.05, desc = m.fontBoundingBoxDescent || fs * 0.35;
+    const base = r.top - t.top + r.height / 2 + (asc - desc) / 2;
+    const top = base - fs * 0.8, bot = base + fs * 0.25, half = Math.max(tw / 2 + 14, Math.min(W * 0.46, 250));
+    box = { l: mid - half, r: mid + half, top, bot, tl: mid - tw / 2, tr: mid + tw / 2 };
+    rows = Float32Array.from({ length: N }, (_, i) => mix(top, bot, i / (N - 1)));
+    const a = Math.floor(M * 0.12), b = M - 1 - a;
+    for (let j = 0; j < M; j++) xs[j] = j < a ? mix(-20, box.l, j / a) : j > b ? mix(box.r, W + 20, (j - b) / a) : mix(box.l, box.r, (j - a) / (b - a));
+    const oh = Math.ceil(bot - top) + 2, ow = Math.ceil(half * 2) + 2;
+    off.width = ow; off.height = oh; o.font = font; o.textAlign = 'center'; o.textBaseline = 'alphabetic';
+    o.fillText(text, half, base - top); o.textAlign = 'start';
+    const d = o.getImageData(0, 0, ow, oh).data;
+    for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) {
+      const x = Math.round(xs[j] - box.l), y = Math.min(oh - 1, Math.round(rows[i] - top));
+      mask[i * M + j] = x < 0 || x >= ow ? 0 : d[(y * ow + x) * 4 + 3] / 255;
+    }
+  };
+
+  // centre line of each shape, sampled evenly, with normals
+  const outline = (el) => {
+    let x = el.offsetLeft, y = el.offsetTop, p = el.offsetParent; while (p && p !== tp) { x += p.offsetLeft; y += p.offsetTop; p = p.offsetParent; }
+    const a = el.offsetWidth, b = el.offsetHeight, k = Math.min(small ? 30 : 44, b / 3); let d;
+    if (el.classList.contains('sh--graph')) d = `M${x} ${y + b * 0.93}C${x + a * 0.16} ${y + b * 0.9} ${x + a * 0.2} ${y + b * 0.62} ${x + a * 0.34} ${y + b * 0.68}S${x + a * 0.54} ${y + b * 0.62} ${x + a * 0.64} ${y + b * 0.42}S${x + a * 0.86} ${y + b * 0.28} ${x + a} ${y + b * 0.02}`;
+    else {
+      const tail = el.classList.contains('sh--chat') ? `H${x + k * 1.9}Q${x + k * 1.1} ${y + b + k * 0.9} ${x - k * 0.1} ${y + b + k}Q${x + k * 0.6} ${y + b + k * 0.3} ${x} ${y + b - k}` : `H${x + k}Q${x} ${y + b} ${x} ${y + b - k}`;
+      d = `M${x} ${y + b / 2}V${y + k}Q${x} ${y} ${x + k} ${y}H${x + a - k}Q${x + a} ${y} ${x + a} ${y + k}V${y + b - k}Q${x + a} ${y + b} ${x + a - k} ${y + b}${tail}Z`;
+    }
+    const e = document.createElementNS(NS, 'path'); e.setAttribute('d', d);
+    const L = e.getTotalLength(), P = new Float32Array(M * 4), open = !d.endsWith('Z');
+    for (let j = 0; j < M; j++) {
+      const l = L * j / (M - 1), q = e.getPointAtLength(l), q1 = e.getPointAtLength(open ? Math.max(0, l - 5) : (l - 5 + L) % L), q2 = e.getPointAtLength(open ? Math.min(L, l + 5) : (l + 5) % L);
+      const dx = q2.x - q1.x, dy = q2.y - q1.y, n = Math.hypot(dx, dy) || 1;
+      P.set([q.x, q.y, -dy / n, dx / n], j * 4);
+    }
+    return { P, open, l: x, r: x + a };
+  };
+
+  const layout = () => {
+    const nw = tp.clientWidth, nh = tp.clientHeight; if (!nw) return;
+    W = nw; H = nh; small = W < 861;
+    N = small ? 30 : 46; A = small ? 10 : 20; M = small ? 220 : 340;
+    const k = Math.min(devicePixelRatio || 1, 2); cv.width = W * k; cv.height = cv.clientHeight * k; c.setTransform(k, 0, 0, k, 0, 0);
+    xs = new Float32Array(M); mask = new Float32Array(N * M); w = new Float32Array(N * M);
+    letters(); w.set(mask); paths = shapes.map(outline);
+  };
+  weave = (t) => { if (t === text && w) return; text = t; if (!w) return; letters(); kick = 1; if (reduce) { w.set(mask); draw(); } };
+
+  const px = new Float32Array(600), py = new Float32Array(600), pw = new Float32Array(600);
+  const grad = (l, r) => { const g = c.createLinearGradient(l, 0, r, 0), dk = mode === 'dark'; g.addColorStop(0, '#01abfb'); g.addColorStop(0.36, dk ? '#6f78ff' : '#2e30e8'); g.addColorStop(0.68, dk ? '#a765ff' : '#8329ea'); g.addColorStop(1, '#ff4eb4'); return g; };
+
+  const place = (k, i, j, u) => { // sets X, Y for thread i, point j in scene k
+    const f = i / (N - 1) - 0.5;
+    if (k === 0) {
+      const x = xs[j], d = x < box.l ? (box.l - x) / Math.max(60, box.l) : x > box.r ? (x - box.r) / Math.max(60, W - box.r) : 0;
+      const e = smooth(clamp(d)), wave = Math.sin(x * 0.006 + time * 0.9 + i * 0.16);
+      X = x; Y = mix(rows[i], (box.top + box.bot) / 2 + f * H * (small ? 0.5 : 0.95), e) + wave * (0.8 + e * 26 + kick * 7);
+      return;
+    }
+    const { P, open } = paths[k - 1], q = j * 4;
+    const R = (small ? 7 : 11) * (open ? mix(3, 0.5, u) : 1), a = i / N * TAU + u * TAU * (open ? 2 : 5) + time * 0.7;
+    const r = R * Math.cos(a) * (0.75 + 0.25 * Math.sin(i * 7.3));
+    X = P[q] + P[q + 2] * r; Y = P[q + 1] + P[q + 3] * r;
+  };
+  let X = 0, Y = 0;
+
+  const draw = () => {
+    c.clearRect(0, 0, W, H + 2);
+    const k = Math.min(2, Math.floor(s)), p = s - k;
+    const from = k ? paths[k - 1] : { l: box.tl, r: box.tr }, to = paths[k];
+    c.strokeStyle = grad(mix(from.l, to.l, p), mix(from.r, to.r, p)); c.lineJoin = 'round'; c.lineCap = 'butt';
+    const thin = new Path2D(), thick = new Path2D(), pitch = (box.bot - box.top) / (N - 1), push = k === 0 && p < 0.1 ? 9 : 26;
+    // loose threads that always drift behind
+    for (let i = 0; i < A; i++) {
+      const y0 = H * (0.06 + 0.9 * i / (A - 1));
+      for (let j = 0; j <= 40; j++) {
+        const x = W * j / 40, y = y0 + Math.sin(x * 0.0042 + time * 0.35 + i * 1.7) * 34 + Math.sin(x * 0.0017 - time * 0.22 + i) * 46;
+        j ? thin.lineTo(x, y) : thin.moveTo(x, y);
+      }
+    }
+    c.lineWidth = 1; c.globalAlpha = mode === 'dark' ? 0.24 : 0.17; c.stroke(thin);
+    const core = new Path2D();
+    for (let i = 0; i < N; i++) {
+      const q = smooth(clamp(p * 1.5 - 0.5 * i / N)), arc = Math.sin(q * Math.PI);
+      for (let j = 0; j < M; j++) {
+        const u = j / (M - 1); let x, y, v = k ? 1 : w[i * M + j];
+        if (q < 1) { place(k, i, j, u); x = X; y = Y; }
+        if (q > 0) { place(k + 1, i, j, u); if (q < 1) { x = mix(x, X, q); y = mix(y, Y, q); } else { x = X; y = Y; } if (!k) v = mix(v, 1, q); }
+        if (arc > 0.001) y += arc * Math.sin(u * 7 + i * 0.12 + time) * H * 0.07;
+        if (mouse.on) { const dx = x - mouse.x, dy = y - mouse.y, g = Math.exp(-(dx * dx + dy * dy) / 9000); if (g > 0.01) y += (dy < 0 ? -1 : 1) * g * push; }
+        px[j] = x; py[j] = y; pw[j] = v;
+      }
+      core.moveTo(px[0], py[0]); for (let j = 2; j < M; j += 2) core.lineTo(px[j], py[j]);
+      let on = false;
+      for (let j = 0; j < M; j++) if (pw[j] > 0.5) { if (on) thick.lineTo(px[j], py[j]); else { thick.moveTo(px[j], py[j]); on = true; } } else on = false;
+    }
+    c.globalAlpha = mode === 'dark' ? 0.42 : 0.3; c.lineWidth = 0.8; c.stroke(core);
+    c.globalAlpha = 1; c.lineWidth = mix(Math.max(1.2, pitch * (small ? 0.92 : 0.74)), small ? 0.9 : 1.1, clamp(s)); c.stroke(thick);
+  };
+
+  const target = () => { const r = hero.getBoundingClientRect(), q = clamp(-r.top / Math.max(1, r.height - H)) * 3.6, k = Math.min(3, Math.floor(q)); return Math.min(3, k + (k < 3 ? smooth(clamp((q - k - 0.12) / 0.6)) : 0)); };
+  const show = () => scenes.forEach((e, k) => { const v = clamp(1 - Math.abs(s - k) * 2.6); e.style.opacity = v; e.style.visibility = v > 0.02 ? 'visible' : 'hidden'; e.style.transform = `translateY(${((k - s) * 60).toFixed(1)}px)`; });
+  const tick = (now) => {
+    requestAnimationFrame(tick);
+    if (!seen || document.hidden) { last = now; return; }
+    const dt = Math.min(0.05, (now - last) / 1000); last = now; time += dt;
+    s += (target() - s) * (1 - Math.exp(-dt * 9)); if (Math.abs(target() - s) < 0.0005) s = target();
+    kick *= Math.exp(-dt * 3.2);
+    const e = 1 - Math.exp(-dt * 8); if (s < 1) for (let i = 0; i < w.length; i++) w[i] += (mask[i] - w[i]) * e;
+    show(); draw();
+  };
+
+  const start = () => {
+    layout(); hero.classList.add('threads');
+    if (reduce) { hero.classList.remove('threads'); nm.style.background = 'none'; draw(); addEventListener('resize', () => { layout(); draw(); }); return; }
+    let rw = innerWidth, rh = innerHeight;
+    new ResizeObserver(() => { if (tp.clientWidth !== W || tp.clientHeight !== H) layout(); }).observe(tp);
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(hero);
+    tp.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { const r = tp.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.on = 1; } });
+    tp.addEventListener('pointerleave', () => { mouse.on = 0; });
+    s = target(); requestAnimationFrame(tick);
+  };
+  Promise.race([Promise.all([document.fonts.load('600 100px Poppins'), document.fonts.load('500 40px Poppins')]), new Promise((r) => setTimeout(r, 1800))]).then(start, start);
+}
+
+{ // the problems heading fills in word by word
+  const el = document.querySelector('.fill');
+  if (!reduce) {
+    el.innerHTML = el.textContent.split(' ').map((t) => `<i>${t}</i>`).join(' ');
+    const ws = [...el.children], set = () => { const r = el.getBoundingClientRect(), p = (innerHeight * 0.92 - r.top) / (innerHeight * 0.5); ws.forEach((x, i) => x.style.setProperty('--o', Math.min(1, Math.max(0.2, p * (ws.length + 1) - i)).toFixed(2))); };
+    addEventListener('scroll', set, { passive: true }); set();
+  }
+}
+
+{ // contact: loose threads pull together into the WhatsApp button
+  const ct = document.getElementById('contact'), cv = document.getElementById('tc2'), c = cv.getContext('2d'), wa = ct.querySelector('.ct__wa');
+  let vis = false, W = 0, H = 0;
+  const size = () => { W = ct.clientWidth; H = ct.clientHeight; const k = Math.min(devicePixelRatio || 1, W < 861 ? 1.5 : 2); cv.width = W * k; cv.height = H * k; c.setTransform(k, 0, 0, k, 0, 0); };
+  const draw = (t) => {
+    const r = ct.getBoundingClientRect(), b = wa.getBoundingClientRect(), side = W > 900;
+    const p = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 1.05))), e = p * p * (3 - 2 * p);
+    const bx = side ? b.right - r.left - 8 : b.left - r.left + b.width / 2, by = side ? b.top - r.top + b.height / 2 : b.top - r.top + 8;
+    c.clearRect(0, 0, W, H);
+    const g = side ? c.createLinearGradient(bx, 0, W, 0) : c.createLinearGradient(0, by, 0, 0);
+    g.addColorStop(0, '#ff4eb4'); g.addColorStop(0.35, '#8329ea'); g.addColorStop(0.7, mode === 'dark' ? '#6f78ff' : '#2e30e8'); g.addColorStop(1, '#01abfb');
+    c.strokeStyle = g; c.lineWidth = 1.1; c.globalAlpha = side ? 0.6 : 0.26; c.beginPath();
+    const n = side ? 44 : 26;
+    for (let i = 0; i < n; i++) {
+      const f = i / (n - 1) - 0.5;
+      for (let j = 0; j <= 60; j++) {
+        const u = j / 60, open = mix2(1, u * u * (3 - 2 * u), e), sway = Math.sin(u * 5 + t * 0.6 + i * 0.22) * 22 * open;
+        const x = side ? bx + (W + 20 - bx) * u : bx + f * W * 1.1 * open + sway, y = side ? by + f * (H * 0.95 * open + b.height * 0.5) + sway : by * (1 - u);
+        j ? c.lineTo(x, y) : c.moveTo(x, y);
+      }
+    }
+    c.stroke();
+  };
+  const mix2 = (a, b, p) => a + (b - a) * p;
+  const loop = (now) => { if (!vis) return; draw(now / 1000); requestAnimationFrame(loop); };
+  new ResizeObserver(() => { size(); if (reduce) draw(0); }).observe(ct);
+  if (!reduce) new IntersectionObserver(([e]) => { const was = vis; vis = e.isIntersecting; if (vis && !was) requestAnimationFrame(loop); }).observe(ct);
+}
+
 {
   const hero = document.getElementById('b'), nm = document.getElementById('nm'), go = document.getElementById('go');
   const EX = ['Your brand', 'Your café', 'Your school', 'Your label', 'Your clinic'];
-  const names = document.querySelectorAll('[data-n]'), cards = document.querySelectorAll('.hx'), big = document.querySelectorAll('.hx-reel b, .hx-site b');
+  const names = document.querySelectorAll('[data-n]');
   let own = false, ei = 0, seen = true;
   const paint = () => {
     const v = nm.value.trim(), t = v || 'Your brand';
     names.forEach((e) => { e.textContent = t; });
-    document.querySelector('[data-slug]').textContent = (t.toLowerCase().normalize('NFD').replace(/\p{M}/gu, (c) => (/[\u0300-\u036f]/.test(c) ? '' : c)).replace(/[^\p{L}\p{N}\p{M}]+/gu, '') || 'yourbrand') + '.com';
-    nm.style.fontSize = Math.min(136, Math.max(44, innerWidth * 0.086), nm.clientWidth / (Math.max(t.length, 4) * 0.56)) + 'px';
-    const long = Math.max(...t.split(' ').map((w) => w.length));
-    big.forEach((b) => { b.style.fontSize = long > 7 ? Math.max(15, Math.min(38, innerWidth * 0.025) * 7 / long) + 'px' : ''; });
+    weave(t);
     brand = own ? v : '';
     go.href = 'https://wa.me/917337413909?text=' + encodeURIComponent('Hi Zyncify! I want everyone to know ' + (brand || 'my brand') + '.');
     const bf = document.querySelector('#brief [name="brand"]'); if (bf && !bf.dataset.own) { bf.value = brand; bf.dispatchEvent(new Event('change', { bubbles: true })); }
   };
   document.querySelector('#brief [name="brand"]').addEventListener('input', (e) => { e.target.dataset.own = '1'; });
-  const pop = () => cards.forEach((c) => { c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); });
   paint(); addEventListener('resize', paint);
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(hero);
   if (!reduce) {
-    setInterval(() => { if (own || !seen || document.hidden) return; ei = (ei + 1) % EX.length; nm.value = EX[ei]; paint(); pop(); }, 2200);
-    hero.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; hero.style.setProperty('--mx', (e.clientX / innerWidth - 0.5) * 2); hero.style.setProperty('--my', (e.clientY / innerHeight - 0.5) * 2); });
+    setInterval(() => { if (own || !seen || document.hidden) return; ei = (ei + 1) % EX.length; nm.value = EX[ei]; paint(); }, 3200);
   }
   nm.addEventListener('focus', () => { if (!own) { own = true; nm.value = ''; paint(); } });
   nm.addEventListener('blur', () => { if (!nm.value.trim()) { own = false; nm.value = EX[ei]; paint(); } });
-  nm.addEventListener('input', () => { paint(); pop(); });
+  nm.addEventListener('input', paint);
   nm.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing && brand) { e.preventDefault(); go.click(); } });
   // at the top of the page typing fills the name; further down it belongs to the assistant
   addEventListener('keydown', (e) => {
@@ -798,13 +1081,197 @@ let brand = '';
     const mid = innerHeight * 0.55;
     let cur = null;
     ids.forEach(([id, el]) => { const r = el.getBoundingClientRect(); if (r.top < mid && r.bottom > 0) cur = id; });
-    const on = step > 0 || finished || !!inp.value || (scrollY > 160 && contact.getBoundingClientRect().top > innerHeight * 0.6);
+    const on = step > 0 || finished || !!inp.value || (document.getElementById('b').getBoundingClientRect().bottom < innerHeight * 0.6 && contact.getBoundingClientRect().top > innerHeight * 0.6);
     if (as.hidden === on) as.hidden = !on;
     if (cur && cur !== sec) { sec = cur; if (!finished) { line(LINES[sec][0]); if (!as.hidden && !closed) { nod(); show(); } } }
   };
   addEventListener('scroll', follow, { passive: true });
   if (window.visualViewport) { const lift = () => { const v = visualViewport, k = innerHeight - v.height - v.offsetTop; as.style.bottom = v.scale === 1 && k > 80 ? (k + 10) + 'px' : ''; }; visualViewport.addEventListener('resize', lift); visualViewport.addEventListener('scroll', lift); }
   line(LINES.problems[0]); field(); tuck(closed); follow(); if (!closed) rest();
+}
+// ===== Redesign: the same threads in every section =====
+{
+  const $ = (id) => document.getElementById(id), TAU = Math.PI * 2;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = (v) => { v = clamp(v); return v * v * (3 - 2 * v); }, mix = (a, b, p) => a + (b - a) * p;
+  const BRAND = ['#01abfb', '#2e30e8', '#8329ea', '#ff4eb4'], NIGHT = ['#01abfb', '#6f78ff', '#a765ff', '#ff4eb4'];
+
+  // one loop draws whichever canvases are on screen
+  const live = new Set();
+  const stage = (cv, setup, draw) => {
+    const c = cv.getContext('2d'), st = { W: 0, H: 0, c };
+    const size = () => { st.W = cv.clientWidth; st.H = cv.clientHeight; if (!st.W) return; const k = Math.min(devicePixelRatio || 1, st.W < 861 ? 1.5 : 2); cv.width = st.W * k; cv.height = st.H * k; c.setTransform(k, 0, 0, k, 0, 0); if (setup) setup(st); if (reduce) draw(st, 0); };
+    const run = (t) => { if (st.W) draw(st, t); };
+    new ResizeObserver(size).observe(cv);
+    if (!reduce) new IntersectionObserver(([e]) => { e.isIntersecting ? live.add(run) : live.delete(run); }).observe(cv);
+    return size;
+  };
+  const loop = (now) => { if (!document.hidden) live.forEach((f) => f(now / 1000)); requestAnimationFrame(loop); };
+  if (!reduce) requestAnimationFrame(loop);
+
+  // Problems: one knot; scrolling pulls five threads out of it, one per problem
+  const tg = $('problems'), head = tg.querySelector('.tg__h'), rowsEl = [...tg.querySelectorAll('.tg__l li')], pull = [0, 0, 0, 0, 0];
+  if (!reduce) tg.classList.add('live');
+  stage($('tgc'), (st) => { const y0 = $('tgc').getBoundingClientRect().top; st.y = rowsEl.map((e) => e.getBoundingClientRect().bottom - y0); }, ({ W, H, c, y: Y }, t) => {
+    if (reduce) pull.fill(1);
+    else {
+      const r = tg.getBoundingClientRect(), q = clamp(-r.top / (r.height - innerHeight)), h = 1 - ease((q - 0.07) / 0.08);
+      head.style.opacity = h; head.style.visibility = h > 0.01 ? 'visible' : 'hidden'; head.style.transform = `translateY(${(h - 1) * 50}px)`;
+      rowsEl.forEach((e, i) => {
+        const f = q - 0.1 - i * 0.125, k = ease((f - 0.15) / 0.09), win = e.lastElementChild;
+        pull[i] += (ease(f / 0.17) - pull[i]) * 0.16;
+        e.style.opacity = ease((f - 0.07) / 0.08); e.style.setProperty('--k', k);
+        win.style.opacity = k; win.style.transform = `translateX(${(1 - k) * -26}px)`;
+      });
+    }
+    const small = W < 861, N = small ? 30 : 45, left = 1 - pull.reduce((a, b) => a + b, 0) / 5;
+    const cy = mix(H * 0.8, H * (small ? 0.7 : 0.72), left), a = Math.min(H * 0.21, W * 0.3) * (0.45 + 0.55 * left);
+    c.clearRect(0, 0, W, H); c.lineWidth = 1.3;
+    [['#fff', 0.85], ['#01abfb', 1], ['#ff4eb4', 1]].forEach(([col, al], g) => {
+      c.strokeStyle = col; c.globalAlpha = al; c.beginPath();
+      for (let i = g; i < N; i += 3) {
+        const row = Math.floor(i / 3) % 5, k = pull[row], p = i * 0.55, f = i / (N - 1) - 0.5, o = (i % 3 - 1) * 2.6 + (Math.floor(i / 15) - 1) * 1.6;
+        for (let j = 0; j <= 130; j++) {
+          const u = j / 130, e = Math.sin(u * Math.PI) ** 2, q = ease(k * 1.6 - u * 0.6), x0 = u * (W + 40) - 20;
+          let x = x0 + e * (Math.sin(u * 15 + p + t * 0.35) * a * 0.85 + Math.sin(u * 31 - p * 1.7) * a * 0.3);
+          let y = cy + f * H * 0.05 + Math.sin(u * 6 + t + i * 0.12) * 5 + e * (Math.cos(u * 17 + p * 1.3 - t * 0.3) * a * 0.75 + Math.sin(u * 27 + p) * a * 0.28);
+          x = mix(x, x0, q); y = mix(y, Y[row] + o + Math.sin(u * 9 + t * 1.1 + i * 0.5) * 2.2, q);
+          j ? c.lineTo(x, y) : c.moveTo(x, y);
+        }
+      }
+      c.stroke();
+    });
+    c.globalAlpha = 1;
+  });
+
+  // Line art for the panels and the work tiles, one drawing per idea
+  const line = (fn, n = 70) => { let d = ''; for (let j = 0; j <= n; j++) { const [x, y] = fn(j / n); d += (j ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); } return d; };
+  const ART = {
+    gather: (i, f) => line((u) => [u * 1000, 500 + f * 1100 * (1 - ease(u * 1.15)) + f * 40 + Math.sin(u * 7 + i * 0.15) * 20 * (1 - u)]),
+    wave: (i, f) => line((u) => [u * 1000, 500 + f * 620 + Math.sin(u * TAU * 1.2 + i * 0.17) * 170 * Math.sin(u * Math.PI)]),
+    twist: (i) => line((u) => [u * 1000, 500 + Math.cos(u * TAU * 1.4 + i / 30 * TAU) * mix(330, 120, u)]),
+    ring: (i) => line((u) => { const r = 210 + i * 7 + Math.sin(u * TAU * 5 + i * 0.2) * 26; return [500 + Math.cos(u * TAU) * r, 500 + Math.sin(u * TAU) * r]; }, 120),
+    rise: (i, f) => line((u) => [u * 1000, 860 - ease(u) * 720 + f * mix(420, 40, u) + Math.sin(u * 9 + i * 0.1) * 34]),
+    frame: (i) => line((u) => { const s = 130 + i * 11, a = u * TAU, k = Math.max(Math.abs(Math.cos(a)), Math.abs(Math.sin(a))) ** 0.8; return [500 + Math.cos(a) / k * s, 500 + Math.sin(a) / k * s * 1.05 + Math.sin(a * 4 + i * 0.3) * 9]; }, 140),
+  };
+  document.querySelectorAll('[data-art]').forEach((s) => { s.setAttribute('viewBox', '0 0 1000 1000'); s.setAttribute('preserveAspectRatio', s.classList.contains('art') ? 'none' : 'xMidYMid slice'); s.innerHTML = `<path vector-effect="non-scaling-stroke" d="${Array.from({ length: 30 }, (_, i) => ART[s.dataset.art](i, i / 29 - 0.5)).join('')}"/>`; });
+
+  // Services: the thread tree. Tree space: trunk foot at 0,0, y up, about 1 tall
+  const yg = $('what'), beats = [...yg.querySelectorAll('.yg__s')], lists = beats.map((e) => [...e.querySelectorAll('li')]);
+  if (!reduce) { // wide screens hang the services on the tree; phones keep them as a list under the text
+    yg.classList.add('live'); const uls = beats.map((e) => e.querySelector('ul')), put = () => uls.forEach((u, i) => u && (innerWidth < 861 ? beats[i] : yg.firstElementChild).append(u)); put(); addEventListener('resize', put);
+  }
+  const NODES = [
+    [[0.35, 0.37], [0.5, 0.49], [0.55, 0.62], [0.47, 0.75], [0.29, 0.83]],
+    [[-0.33, 0.35], [-0.49, 0.44], [-0.57, 0.55], [-0.56, 0.67], [-0.46, 0.78], [-0.28, 0.86]],
+    [[-0.24, 0.93], [-0.12, 1.07], [0.13, 1.09], [0.26, 0.95]],
+  ], TINT = ['#01abfb', '#ff4eb4', '#a765ff'], SEG = 66, FORK = 0.46;
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, rs = () => rnd() * 2 - 1;
+  const strands = [];
+  NODES.forEach((ns, b) => ns.forEach(([nx, ny], k) => {
+    const many = Math.round((innerWidth < 861 ? 40 : 72) / ns.length);
+    for (let m = 0; m < many; m++) {
+      const ph = rnd() * TAU, r = 0.016 + rnd() * 0.04, rx = rs() * 0.62, ry = -0.1 - rnd() * 0.2, tw = (y, w = 1) => [Math.cos(ph + y * 15) * r * w, y];
+      const out = Math.atan2(ny - 0.42, nx) + rs() * 1.05, len = 0.03 + rnd() * rnd() * 0.16;
+      const limb = [[0.2, 0.5], [-0.2, 0.49], [0.01, 0.68]][b], part = 0.35 + 0.65 * (k % 2 ? 0.9 : 0.45), th = 0.02, jx = rs() * th, jy = rs() * th;
+      const P = [[rx, ry], [rx * 0.55, -0.075 + rs() * 0.03], [rx * 0.2 + tw(0, 1.5)[0], -0.005], tw(0.1, 1.1), tw(0.2, 0.8), tw(0.29, 0.75), [limb[0] * 0.24 + tw(0.37)[0] * 0.8, 0.37 + jy * 0.6],
+        [limb[0] * part + jx, mix(0.38, limb[1], part) + jy], [mix(limb[0] * part, nx, 0.52) + jx * 1.1, mix(mix(0.38, limb[1], part), ny, 0.5) + (b < 2 ? -0.02 : 0) + jy * 1.1], [nx + jx * 0.5, ny + jy * 0.5], [nx + Math.cos(out) * len, ny + Math.sin(out) * len]];
+      const pts = new Float32Array((SEG + 1) * 2), G = P.length - 1, at = (a) => P[clamp(a, 0, G)];
+      for (let j = 0; j <= SEG; j++) { // smooth curve through the points
+        const u = j / SEG * G, a = Math.min(G - 1, Math.floor(u)), f = u - a;
+        for (let d = 0; d < 2; d++) { const p0 = at(a - 1)[d], p1 = at(a)[d], p2 = at(a + 1)[d], p3 = at(a + 2)[d]; pts[j * 2 + d] = 0.5 * (2 * p1 + (p2 - p0) * f + (2 * p0 - 5 * p1 + 4 * p2 - p3) * f * f + (3 * p1 - p0 - 3 * p2 + p3) * f * f * f); }
+      }
+      strands.push({ b, pts, ph, sp: 0.05 + rnd() * 0.05, dot: m % 4 === 0 });
+    }
+  }));
+  const CAM = [[0.72, 0.4, 0.98], [0.47, 0.55, 1.16], [0.555, 0.56, 1.14], [0.66, 0.76, 1.12], [0.7, 0.5, 0.86]], CAMS = [[0.5, 0.44, 0.92], [0.24, 0.57, 1.15], [0.76, 0.57, 1.15], [0.5, 0.82, 1.1], [0.5, 0.46, 0.92]];
+  let at = 0, rise = 0, was = 0, slow = 0, lean = false; // slower devices draw every second thread
+  const stars = Array.from({ length: 70 }, () => [rnd(), rnd(), 0.5 + rnd()]);
+  stage($('ygc'), null, ({ W, H, c }, t) => {
+    const gap = t - was; was = t; if (!lean && gap < 0.2) { slow = slow * 0.95 + (gap > 0.026 ? 0.05 : 0); lean = slow > 0.6; }
+    const small = W < 861, cams = small ? CAMS : CAM, n = 5, r = yg.getBoundingClientRect();
+    if (reduce) { at = 4; rise = 1; } else {
+      const q = clamp(-r.top / (r.height - innerHeight)) * (n - 0.45), k = Math.min(4, Math.floor(q)), goal = Math.min(4, k + (k < 4 ? ease((q - k - 0.5) / 0.5) : 0));
+      at += (goal - at) * 0.12; rise += (ease((innerHeight - r.top) / (innerHeight * 1.15)) - rise) * 0.1;
+    }
+    const k = Math.min(3, Math.floor(at)), f = at - k, [cx, cyy, z] = [0, 1, 2].map((d) => mix(cams[k][d], cams[k + 1][d], f));
+    const S = (small ? Math.min(H * 0.4, W * 0.92) : Math.min(H * 0.8, W * 0.52)) * z, ox = W * (reduce ? 0.5 : cx), oy = H * (small && !reduce ? 0.265 : 0.5) + cyy * S;
+    c.clearRect(0, 0, W, H);
+    c.fillStyle = '#8f97d8'; stars.forEach(([x, y, d], i) => { c.globalAlpha = 0.25 + 0.25 * Math.sin(t * d + i); c.fillRect((x * W + (cx - 0.5) * -60 * d + W) % W, y * H, d * 1.5, d * 1.5); });
+    const on = [0, 1, 2].map((b) => Math.max(clamp(1 - Math.abs(at - 1 - b) * 1.3), ease(at - 3))), grown = [0, 1, 2].map((b) => reduce ? 1 : ease(at - b));
+    const X = (x, y, ph) => ox + (x + Math.sin(t * 0.6 + y * 3 + ph * 0.25) * 0.011 * Math.max(0, y - 0.2)) * S, Yy = (x, y, ph) => oy - (y + Math.cos(t * 0.5 + x * 4 + ph * 0.25) * 0.007 * Math.max(0, y - 0.3)) * S;
+    const fj = Math.round(SEG * FORK * 1.2), full = rise > 0.97, dot = small ? 1.4 : 2.1;
+    const gx = X(0, 0.72, 0), gy = Yy(0, 0.72, 0), halo = c.createRadialGradient(gx, gy, 0, gx, gy, S * 0.8); halo.addColorStop(0, `rgb(80 70 255 / ${(0.2 * Math.max(...grown)).toFixed(3)})`); halo.addColorStop(1, 'rgb(80 70 255 / 0)'); c.fillStyle = halo; c.fillRect(0, 0, W, H);
+    const sap = new Path2D(), trunk = Array.from({ length: 9 }, () => new Path2D());
+    [0, 1, 2].forEach((b) => {
+      const bough = new Path2D(), dots = new Path2D(), top = fj + Math.floor((SEG - fj) * clamp((grown[b] - 0.2) / 0.8));
+      strands.forEach((s, i) => {
+        if (s.b !== b || (lean && i % 2)) return; const p = s.pts, T = trunk[(i % 3) * 3 + b], tip = full ? fj - Math.round((8 + 8 * Math.cos(s.ph * 3)) * (1 - clamp(grown[b] * 5))) : Math.max(0, Math.floor(fj * rise * (0.86 + 0.14 * Math.cos(s.ph * 3))));
+        for (let j = 0; j <= tip; j++) { const x = X(p[j * 2], p[j * 2 + 1], s.ph), y = Yy(p[j * 2], p[j * 2 + 1], s.ph); j ? T.lineTo(x, y) : T.moveTo(x, y); }
+        if (full && grown[b] >= 0.2) for (let j = fj; j <= top; j++) { const x = X(p[j * 2], p[j * 2 + 1], s.ph), y = Yy(p[j * 2], p[j * 2 + 1], s.ph); j > fj ? bough.lineTo(x, y) : bough.moveTo(x, y); if (j === SEG) { dots.moveTo(x + dot, y); dots.arc(x, y, dot * (0.7 + 0.5 * Math.sin(t * 1.5 + s.ph)) + 0.4, 0, TAU); } }
+        if (s.dot && !reduce) { const j = Math.floor(((t * s.sp + s.ph) % 1) * SEG); if (j <= (full ? top : tip)) { const x = X(p[j * 2], p[j * 2 + 1], s.ph), y = Yy(p[j * 2], p[j * 2 + 1], s.ph); sap.moveTo(x + 1.8, y); sap.arc(x, y, 1.8, 0, TAU); } }
+      });
+      c.strokeStyle = c.fillStyle = TINT[b]; c.lineWidth = small ? 0.9 : 1.15; c.globalAlpha = mix(0.16, 0.95, on[b]); c.stroke(bough); c.fill(dots);
+    });
+    c.globalAlpha = 0.9; trunk.forEach((T, i) => { c.strokeStyle = TINT[i % 3]; c.stroke(T); });
+    c.fillStyle = '#fff'; c.fill(sap);
+    c.globalAlpha = 1; if (reduce) return;
+    beats.forEach((e, i) => { const v = clamp(1 - Math.abs(at - i) * 2.8); e.style.opacity = v; e.style.visibility = v > 0.01 ? 'visible' : 'hidden'; if (small) lists[i].forEach((l) => { l.style.transform = ''; l.style.opacity = ''; }); });
+    if (!small) lists.forEach((ls, i) => ls.forEach((l, k2) => { // each service hangs at the end of its own branch
+      const [nx, ny] = NODES[i - 1][k2], a = Math.atan2(ny - 0.42, nx), x = nx + Math.cos(a) * 0.135, y = ny + Math.sin(a) * 0.135, v = clamp(ease((at - i + 0.32) / 0.3)) * clamp(1 - (at - i) * 3);
+      l.style.opacity = v; l.style.transform = `translate(${X(x, y, 0).toFixed(1)}px, ${Yy(x, y, 0).toFixed(1)}px) translate(${nx < 0 ? '-100%' : '0'}, -50%)`;
+    }));
+  });
+
+  // Work tiles drift at their own speeds
+  const tiles = [...document.querySelectorAll('.tl')], SP = [0, -50, -20, -70, 0, -40, -60, -15];
+  if (!reduce) addEventListener('scroll', () => { if (innerWidth < 861) return; const r = $('workField').getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) return; const p = (innerHeight - r.top) / (innerHeight + r.height); tiles.forEach((e, i) => e.style.setProperty('--dy', (SP[i] * p * 1.6).toFixed(1) + 'px')); }, { passive: true });
+
+  // Process: a rope swings from word to word and grows with the scroll
+  const rp = $('how');
+  stage($('rpc'), (st) => {
+    const T = rp.getBoundingClientRect(), y = [...rp.querySelectorAll('h3')].map((h) => { const r = h.getBoundingClientRect(); return r.top - T.top + r.height / 2; });
+    const { W } = st, L = W < 861 ? 0.9 : 0.8, R = W < 861 ? 0.06 : 0.2, P = [[W * 0.97, y[0] - 420], [W * L, y[0]], [W * R, y[1]], [W * L, y[2]], [W * R, y[3]], [W * 0.5, st.H + 200]];
+    st.p = []; for (let k = 0; k < 5; k++) for (let j = 0; j < 40; j++) { const u = j / 40, e = ease(u); st.p.push([mix(P[k][0], P[k + 1][0], e), mix(P[k][1], P[k + 1][1], u)]); }
+  }, ({ W, H, c, p }, t) => {
+    const r = rp.getBoundingClientRect(), tip = reduce ? H : innerHeight * 0.78 - r.top;
+    c.clearRect(0, 0, W, H); const g = c.createLinearGradient(0, 0, 0, H); (mode === 'dark' ? NIGHT : BRAND).forEach((x, i) => g.addColorStop(i / 3, x)); c.strokeStyle = g; c.lineWidth = 1.2; c.beginPath();
+    const N = W < 861 ? 20 : 32, R = W < 861 ? 13 : 26;
+    for (let i = 0; i < N; i++) { let on = false;
+      for (let j = 0; j < p.length; j++) { const [x, y] = p[j]; if (y < -60 || y > tip) continue; const loose = 1 + ease(1 - (tip - y) / 260) * 3.4, a = i / N * TAU + j * 0.16 + t * 0.6, q = Math.cos(a) * R * loose; on ? c.lineTo(x + q, y + q * 0.35) : c.moveTo(x + q, y + q * 0.35); on = true; } }
+    c.stroke();
+  });
+
+  // Brand check: threads settle into the line you type on
+  stage($('bcc'), null, ({ W, H, c }, t) => {
+    const r = $('check').getBoundingClientRect(), i0 = $('chkIn').getBoundingClientRect(), y0 = i0.bottom - r.top - 1, e = reduce ? 1 : ease((innerHeight - r.top) / (innerHeight * 1.1));
+    c.clearRect(0, 0, W, H); [['#01abfb', 0], ['#ff4eb4', 1], ['#fff', 2]].forEach(([col, g]) => { c.strokeStyle = col; c.globalAlpha = g === 2 ? 0.55 : 0.9; c.lineWidth = 1.2; c.beginPath();
+      for (let i = g; i < 36; i += 3) { const f = i / 35 - 0.5; for (let j = 0; j <= 70; j++) { const x = W * j / 70, u = ease((x / W - 0.42) / 0.58), op = mix(1, u, e); const y = y0 + (f * H * 0.95 - H * 0.12) * op + Math.sin(x * 0.006 + t * 0.7 + i * 0.2) * 24 * op; j ? c.lineTo(x, y) : c.moveTo(x, y); } }
+      c.stroke(); }); c.globalAlpha = 1;
+  });
+
+  // Footer: the tagline woven from threads
+  const size = stage($('endc'), (st) => {
+    const { W, H } = st, o = document.createElement('canvas'), x = o.getContext('2d', { willReadFrequently: true }); o.width = W; o.height = H;
+    x.font = '600 100px Poppins, system-ui, sans-serif'; const T = ['Sync Minds,', 'Shift Threadz.'], fs = Math.min(W * 0.9 / (x.measureText(T[1]).width / 100), H * 0.42);
+    x.font = `600 ${fs}px Poppins, system-ui, sans-serif`; x.textAlign = 'center'; T.forEach((s, i) => x.fillText(s, W / 2, H / 2 + (i ? fs * 0.92 : -fs * 0.1)));
+    st.n = Math.round(H / Math.max(W < 861 ? 1.9 : 2.6, fs / 34)); st.d = x.getImageData(0, 0, W, H).data; st.w = W;
+  }, ({ W, H, c, d, n, w }, t) => {
+    if (!d) return; c.clearRect(0, 0, W, H); const g = c.createLinearGradient(0, 0, W, 0); NIGHT.forEach((x, i) => g.addColorStop(i / 3, x)); c.strokeStyle = g;
+    const S = W < 861 ? 1 : 4, thin = new Path2D(), thick = new Path2D(), gap = H / n;
+    for (let i = 0; i < n; i++) { const y0 = Math.floor((i + 0.5) * gap); let on = false;
+      for (let x = 0; x <= W; x += S) { const y = y0 + Math.sin(x * 0.005 + t * 0.9 + i * 0.07) * 3.2, ink = d[(y0 * w + Math.min(w - 1, x)) * 4 + 3] > 120;
+        if (i % 2 === 0 && x % (S * 4) === 0) x ? thin.lineTo(x, y) : thin.moveTo(x, y);
+        if (ink) { on ? thick.lineTo(x, y) : thick.moveTo(x, y); on = true; } else on = false; } }
+    c.globalAlpha = 0.22; c.lineWidth = 0.8; c.stroke(thin); c.globalAlpha = 1; c.lineWidth = Math.max(1.3, gap * 0.74); c.stroke(thick);
+  });
+  document.fonts.load('600 100px Poppins').then(size, () => {});
+
+  // Floating menu
+  const b = $('dkm'), m = $('menu'), rest = [...document.querySelectorAll('main > section, main > footer')];
+  const open = (on) => { m.classList.toggle('on', on); b.setAttribute('aria-expanded', String(on)); b.setAttribute('aria-label', on ? 'Close menu' : 'Open menu'); document.documentElement.style.overflow = on ? 'hidden' : ''; rest.forEach((e) => { e.inert = on; }); };
+  b.addEventListener('click', () => open(!m.classList.contains('on')));
+  m.addEventListener('click', (e) => { if (e.target.closest('a')) open(false); });
+  addEventListener('keydown', (e) => { if (m.classList.contains('on')) { if (e.key === 'Escape') { open(false); b.focus(); } if (e.key.length === 1) e.stopImmediatePropagation(); } }, true);
 }
 </script>
 </body>

@@ -208,10 +208,12 @@ canvas { display: block; }
 @media (max-width: 700px) { .jr__list a { grid-template-columns: minmax(0, 1fr) 44px; } .jr__list a::before { grid-row: auto; grid-column: 1; padding: 0; } .jr__meta, .jr__list h3, .jr__lede { grid-column: 1; } .jr__go { grid-column: 2; grid-row: 1 / span 4; width: 44px; height: 44px; } }
 @media (prefers-reduced-motion: reduce) { .jr__list h3, .jr__lede, .jr__go { transition: none; } }
 </style>
+<script>/* before first paint: remember light/dark and hide what the scripts will stage, so nothing flashes on refresh */
+(function(d){var m='light';try{m=localStorage.getItem('zy-mode')||m}catch(e){}d.dataset.m=m;d.style.colorScheme=m;d.style.background=m==='dark'?'#07081a':'#f3f3f7';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('js')})(document.documentElement)</script>
 </head>
 <body>
 
-<main class="switch" id="switch" data-mode="light">
+<main class="switch" id="switch" data-mode="light"><script>document.getElementById('switch').dataset.mode=document.documentElement.dataset.m</script>
 
 <!-- Hero: one layout, light and dark -->
 <style>
@@ -599,6 +601,12 @@ canvas { display: block; }
 }
 @media (prefers-reduced-motion: reduce) { #tc2 { display: none; } .tg, .tg__pin { height: auto; } .tg__pin { position: relative; padding: 90px 0 60px; } .tg__h { position: relative; top: 0; margin-bottom: 40px; } .tg__l { position: relative; inset: auto; margin-inline: clamp(18px, 4vw, 48px); } .tg__l li { padding-top: 34px; } 
   .yg, .yg__pin { height: auto; } .yg__pin { position: relative; padding: 78svh 0 90px; } .yg .tc { height: 76svh; } .yg__s, .yg__s--r { position: relative; left: 0; right: auto; top: 0; bottom: auto; translate: none; width: auto; margin: 0 clamp(18px, 4vw, 48px) 60px; } .yg ul { margin: 18px clamp(18px, 4vw, 48px) 0; } .hero.b { height: auto; } }
+/* No flash while loading: staged scenes stay hidden until the threads are ready, then the opening fades in */
+.js .sc, .js .yg__s { opacity: 0; visibility: hidden; }
+.js .tg__h, .js .tg__l li, .js .tg__win { opacity: 0; }
+.js .hero:not(.threads) .hx-c, .js .hero:not(.threads) .tc { opacity: 0; }
+.js .hero.threads .hx-c, .js .hero.threads .tc { animation: wake 0.45s ease-out; }
+@keyframes wake { from { opacity: 0; } }
 </style>
 <section class="hero b" id="b">
 <div class="tp" id="tp">
@@ -892,7 +900,7 @@ let weave = () => {};
     tp.addEventListener('pointerleave', () => { mouse.on = 0; });
     s = target(); requestAnimationFrame(tick);
   };
-  Promise.race([Promise.all([document.fonts.load('600 100px Poppins'), document.fonts.load('500 40px Poppins')]), new Promise((r) => setTimeout(r, 1800))]).then(start, start);
+  Promise.race([Promise.all([document.fonts.load('600 100px Poppins'), document.fonts.load('500 40px Poppins')]), new Promise((r) => setTimeout(r, 900))]).then(start, start);
 }
 
 { // the problems heading fills in word by word
@@ -1147,7 +1155,7 @@ const leadFail = (el, msg) => { // the sheet could not be reached: never lose th
   if (!reduce) requestAnimationFrame(loop);
 
   // Problems: one knot; scrolling pulls five threads out of it, one per problem
-  const tg = $('problems'), head = tg.querySelector('.tg__h'), rowsEl = [...tg.querySelectorAll('.tg__l li')], pull = [0, 0, 0, 0, 0];
+  const tg = $('problems'), head = tg.querySelector('.tg__h'), rowsEl = [...tg.querySelectorAll('.tg__l li')], pull = [0, 0, 0, 0, 0]; let fresh = true; // the first frame starts where the page is, with no catching up
   if (!reduce) tg.classList.add('live');
   stage($('tgc'), (st) => { const y0 = $('tgc').getBoundingClientRect().top; st.y = rowsEl.map((e) => e.getBoundingClientRect().bottom - y0); }, ({ W, H, c, y: Y }, t) => {
     if (reduce) pull.fill(1);
@@ -1156,11 +1164,12 @@ const leadFail = (el, msg) => { // the sheet could not be reached: never lose th
       head.style.opacity = h; head.style.visibility = h > 0.01 ? 'visible' : 'hidden'; head.style.transform = `translateY(${(h - 1) * 50}px)`;
       rowsEl.forEach((e, i) => {
         const f = q - 0.1 - i * 0.125, k = ease((f - 0.15) / 0.09), win = e.lastElementChild;
-        pull[i] += (ease(f / 0.17) - pull[i]) * 0.16;
+        pull[i] += (ease(f / 0.17) - pull[i]) * (fresh ? 1 : 0.16);
         e.style.opacity = ease((f - 0.07) / 0.08); e.style.setProperty('--k', k);
         win.style.opacity = k; win.style.transform = `translateX(${(1 - k) * -26}px)`;
       });
     }
+    fresh = false;
     const small = W < 861, N = small ? 30 : 45, left = 1 - pull.reduce((a, b) => a + b, 0) / 5;
     const cy = mix(H * 0.8, H * (small ? 0.7 : 0.72), left), a = Math.min(H * 0.21, W * 0.3) * (0.45 + 0.55 * left);
     c.clearRect(0, 0, W, H); c.lineWidth = 1.3;
@@ -1222,14 +1231,14 @@ const leadFail = (el, msg) => { // the sheet could not be reached: never lose th
     }
   }));
   const CAM = [[0.72, 0.4, 0.98], [0.47, 0.55, 1.16], [0.555, 0.56, 1.14], [0.66, 0.76, 1.12], [0.7, 0.5, 0.86]], CAMS = [[0.5, 0.44, 0.92], [0.24, 0.57, 1.15], [0.76, 0.57, 1.15], [0.5, 0.82, 1.1], [0.5, 0.46, 0.92]];
-  let at = 0, rise = 0, was = 0, slow = 0, lean = false; // slower devices draw every second thread
+  let at = 0, rise = 0, was = 0, slow = 0, lean = false, first = true; // slower devices draw every second thread
   const stars = Array.from({ length: 70 }, () => [rnd(), rnd(), 0.5 + rnd()]);
   stage($('ygc'), null, ({ W, H, c }, t) => {
     const gap = t - was; was = t; if (!lean && gap < 0.2) { slow = slow * 0.95 + (gap > 0.026 ? 0.05 : 0); lean = slow > 0.6; }
     const small = W < 861, cams = small ? CAMS : CAM, n = 5, r = yg.getBoundingClientRect();
     if (reduce) { at = 4; rise = 1; } else {
       const q = clamp(-r.top / (r.height - innerHeight)) * (n - 0.45), k = Math.min(4, Math.floor(q)), goal = Math.min(4, k + (k < 4 ? ease((q - k - 0.5) / 0.5) : 0));
-      at += (goal - at) * 0.12; rise += (ease((innerHeight - r.top) / (innerHeight * 1.15)) - rise) * 0.1;
+      at += (goal - at) * (first ? 1 : 0.12); rise += (ease((innerHeight - r.top) / (innerHeight * 1.15)) - rise) * (first ? 1 : 0.1); first = false;
     }
     const k = Math.min(3, Math.floor(at)), f = at - k, [cx, cyy, z] = [0, 1, 2].map((d) => mix(cams[k][d], cams[k + 1][d], f));
     const S = (small ? Math.min(H * 0.4, W * 0.92) : Math.min(H * 0.8, W * 0.52)) * z, ox = W * (reduce ? 0.5 : cx), oy = H * (small && !reduce ? 0.265 : 0.5) + cyy * S;

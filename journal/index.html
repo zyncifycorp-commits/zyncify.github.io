@@ -24,9 +24,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="../assets/journal.css">
+<script>/* before first paint: remember light/dark and hide what the scripts will stage, so nothing flashes on refresh */
+(function(d){var m='light';try{m=localStorage.getItem('zy-mode')||m}catch(e){}d.dataset.m=m;d.style.colorScheme=m;d.style.background=m==='dark'?'#07081a':'#f3f3f7';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('js')})(document.documentElement)</script>
 </head>
 <body>
-<div class="switch" id="switch" data-mode="light">
+<div class="switch" id="switch" data-mode="light"><script>document.getElementById('switch').dataset.mode=document.documentElement.dataset.m</script>
 <nav class="nav home"><a href="/" aria-label="Zyncify home"><img class="lt-l" src="../assets/zyncify-lockup.svg" alt="" width="102" height="30"><img class="dk-l" src="../assets/zyncify-lockup-dark.svg" alt="" width="102" height="30"></a><button class="mode" type="button" data-mode-toggle aria-pressed="false" aria-label="Switch to dark mode"><span class="mode__knob"></span><svg class="mode__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg><svg class="mode__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></nav>
 <header class="jh"><div class="jh__w"><canvas data-word="Journal" aria-hidden="true"></canvas></div><div class="wrap"><h1>Problems we fix, in plain words.</h1><p>Short reads on the growth problems we see most often, and what changes when they're fixed.</p></div></header>
 <main><a class="band schools" href="parents-scroll-past-your-school.html"><canvas data-draw="book" aria-hidden="true"></canvas><div class="wrap band__t"><small>Schools, 4 min read</small><h2>Why parents scroll past your school, and what it&#x27;s costing your admissions</h2><span>Read <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></div></a>

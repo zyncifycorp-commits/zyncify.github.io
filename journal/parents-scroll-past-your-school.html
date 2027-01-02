@@ -24,9 +24,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="../assets/journal.css">
+<script>/* before first paint: remember light/dark and hide what the scripts will stage, so nothing flashes on refresh */
+(function(d){var m='light';try{m=localStorage.getItem('zy-mode')||m}catch(e){}d.dataset.m=m;d.style.colorScheme=m;d.style.background=m==='dark'?'#07081a':'#f3f3f7';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('js')})(document.documentElement)</script>
 </head>
 <body>
-<div class="switch" id="switch" data-mode="light">
+<div class="switch" id="switch" data-mode="light"><script>document.getElementById('switch').dataset.mode=document.documentElement.dataset.m</script>
 <header class="ah wrap schools"><canvas data-draw="book" aria-hidden="true"></canvas><nav style="position:absolute" class="nav"><a href="/" aria-label="Zyncify home"><img src="../assets/zyncify-lockup.svg" alt="" width="102" height="30"></a><button class="mode" type="button" data-mode-toggle aria-pressed="false" aria-label="Switch to dark mode"><span class="mode__knob"></span><svg class="mode__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg><svg class="mode__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></nav><small><a href="./">Journal</a> / Schools, 4 min read</small><h1>Why parents scroll past your school, and what it&#x27;s costing your admissions</h1><p>Admission season starts months before the first form is filled. By the time parents call, most have already made a shortlist.</p></header>
 <main class="schools">
 <article class="ar"><canvas id="rope" aria-hidden="true"></canvas><div class="ar__b"><p>Schools invest years in great teachers, strong results and better facilities. Yet online, many of them look quiet, dated or exactly like the school down the road. Parents form their first impression on a phone screen, long before they walk through your gate.</p>

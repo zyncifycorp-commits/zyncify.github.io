@@ -40,7 +40,11 @@ a { color: inherit; text-decoration: none; }
 .nav { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .nav img { height: 30px; width: auto; display: block; }
 .nav__mid { display: flex; gap: 32px; font-size: 14px; font-weight: 500; }
-.nav__cta { white-space: nowrap; font-size: 14px; font-weight: 500; display: inline-flex; gap: 8px; align-items: center; padding-bottom: 3px; border-bottom: 1.5px solid currentColor; }
+.nav__cta { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 22px; border-radius: 99px; color: #fff; font-size: 15px; font-weight: 600; background: linear-gradient(110deg, var(--bl), var(--pu) 62%, var(--pk) 115%); box-shadow: 0 12px 26px -10px rgb(46 48 232 / 0.65); transition: transform 0.3s; }
+.nav__cta:hover { transform: translateY(-2px); } .nav__cta:focus-visible { outline: 3px solid var(--cy); outline-offset: 3px; } .nav__cta svg { flex: none; width: 18px; height: 18px; }
+@media (max-width: 520px) { .nav__cta { min-height: 44px; padding: 0 15px; font-size: 14px; } .nav__end { gap: 10px; } .tp .nav { gap: 10px; } }
+@media (max-width: 430px) { .nav__cta svg { display: none; } .nav__cta { padding: 0 13px; } }
+@media (prefers-reduced-motion: reduce) { .nav__cta { transition: none; } }
 @media (max-width: 860px) { .nav__mid { display: none; } }
 canvas { display: block; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -599,7 +603,7 @@ canvas { display: block; }
 <section class="hero b" id="b">
 <div class="tp" id="tp">
   <canvas class="tc" id="tc" aria-hidden="true"></canvas>
-  <nav class="nav"><span><img class="logo-lt" src="assets/zyncify-lockup.svg" alt="Zyncify" width="102" height="30"><img class="logo-dk" src="assets/zyncify-lockup-dark.svg" alt="Zyncify" width="141" height="30"></span><div class="nav__mid"><a href="#what">Services</a><a href="#proof">Work</a><a href="#journal">Journal</a><a href="#contact">Contact</a></div><div class="nav__end"><button class="mode" type="button" data-mode-toggle aria-pressed="false" aria-label="Switch to dark mode"><span class="mode__knob"></span><svg class="mode__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg><svg class="mode__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button><a class="nav__cta" href="https://calendar.app.google/Cj8E5adeg9EZokhW8" target="_blank" rel="noopener">Book a call →</a></div></nav>
+  <nav class="nav"><span><img class="logo-lt" src="assets/zyncify-lockup.svg" alt="Zyncify" width="102" height="30"><img class="logo-dk" src="assets/zyncify-lockup-dark.svg" alt="Zyncify" width="141" height="30"></span><div class="nav__mid"><a href="#what">Services</a><a href="#proof">Work</a><a href="#journal">Journal</a><a href="#contact">Contact</a></div><div class="nav__end"><button class="mode" type="button" data-mode-toggle aria-pressed="false" aria-label="Switch to dark mode"><span class="mode__knob"></span><svg class="mode__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg><svg class="mode__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button><a class="nav__cta" href="https://calendar.app.google/Cj8E5adeg9EZokhW8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4M9 15l2.2 2.2L15.2 13"/></svg>Book a call</a></div></nav>
   <div class="hx-c" data-s="0">
     <h1><label for="nm">Imagine everyone knew<span class="sr"> your brand</span></label></h1>
     <input id="nm" value="Your brand" maxlength="22" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Your brand name">
